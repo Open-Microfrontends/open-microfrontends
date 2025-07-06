@@ -45,9 +45,13 @@ type Microfrontend1Context = {
     
     readonly messageBus: {
         
+        
         publish(topic: 'ping', data: Microfrontend1TopicPing): void;
+        
+        
         subscribe(topic: 'ping', cb: (data: Microfrontend1TopicPing) => void): void;
         unsubscribe(topic: 'ping', cb: (data: Microfrontend1TopicPing) => void): void;
+        
         
     };
     

@@ -93,7 +93,7 @@ type Microfrontend1Context = {
     
     readonly config: Partial<Microfrontend1Config>;
     
-    readonly messageBus?: {
+    readonly messageBus: {
         publish(topic: string, data: object): void;
         subscribe(topic: string, cb: (data: object) => void): void;
         unsubscribe(topic: string, cb: (data: object) => void): void;
@@ -102,6 +102,20 @@ type Microfrontend1Context = {
 }
 
     
+
+type Microfrontend1MessageBus = {
+    
+    
+    publish(topic: 'ping', data: Microfrontend1TopicPing): void;
+    
+    
+    subscribe(topic: 'ping', cb: (data: Microfrontend1TopicPing) => void): void;
+    unsubscribe(topic: 'ping', cb: (data: Microfrontend1TopicPing) => void): void;
+    
+    
+};
+
+
 // Start function for Microfrontend: My First Microfrontend
 export async function startMyFirstMicrofrontend(serverUrl: string, hostElement: HTMLElement, context: Microfrontend1Context) {
     // Load resources
@@ -135,6 +149,16 @@ export async function startMyFirstMicrofrontend(serverUrl: string, hostElement: 
     hostElement = hostElement.attachShadow({ mode: "open" }).getRootNode() as HTMLElement;
     
 
-    await renderFunction(hostElement, context);
+    const lifecycleHooks = await renderFunction(hostElement, context);
+
+    return {
+        close: async () => {
+            await lifecycleHooks?.onRemove();
+            hostElement.innerHTML = '';
+        },
+        
+        messages: context.messageBus as Microfrontend1MessageBus,
+        
+    };
 }
 

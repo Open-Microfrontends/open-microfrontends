@@ -77,7 +77,6 @@ onRenderMyFirstMicrofrontend(async (host, context) => {
    return {
       onRemove: () => {
          messageBus.unsubscribe('ping', onPing);
-         host.innerHTML = '';
       }
    }
 });
@@ -93,15 +92,19 @@ import {startMyFirstMicrofrontend} from './_generated/microfrontendClients';
 
 const hostElement = document.getElementById('root');
 
-startMyFirstMicrofrontend('https://my-microfrontend-server.com', hostElement, {
+const {close, messages} = await startMyFirstMicrofrontend('https://my-microfrontend-server.com', hostElement, {
    // id: '1',
    // lang: 'en',
    // user,
    config: {
       welcomeMessage: 'Microfrontend Demo!',
    },
-   // messageBus,
+   messageBus: globalMessageBus, 
 });
+
+
+// Send a message to the Microfrontend
+messages.publish('ping', { ping: true });
 ```
 
 ## Examples
@@ -111,8 +114,20 @@ Check out the [examples](./examples) folder.
 ## TODO
 
  * Write formal spec
+ * Complete generator templates
  * OpenMicrofrontends Registry (OMIR)
     * K8S controller based on Deployment annotations 
+   ```yaml 
+   apiVersion: apps/v1
+   kind: Deployment
+   metadata:
+     name: microfrontend-demo1
+     annotations:
+      open-microfrontends.org/microfrontends: "true"
+      open-microfrontends.org/definition: "/microfrontends.yaml"
+   spec:
+     replicas: 2 
+   ```
  * Web Site
  * Register schema in the online JSON Schema Store (https://github.com/SchemaStore/schemastore/blob/master/src/api/json/catalog.json)
-    * enables automatic validation in IDEs for microfrontends.yaml
+    * enables automatic validation in IDEs for microfrontends.yaml (or whatever pattern) 

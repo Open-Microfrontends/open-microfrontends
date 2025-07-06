@@ -25,7 +25,7 @@ type Microfrontend<%-i+1-%>Context = {
     <% } %>
     readonly config: Partial<<%-configSchemaTypes[i].ifName-%>>;
     <% if (def.microfrontends[i].messages && Object.keys(def.microfrontends[i].messages).length > 0) { %>
-    readonly messageBus?: {
+    readonly messageBus: {
         publish(topic: string, data: object): void;
         subscribe(topic: string, cb: (data: object) => void): void;
         unsubscribe(topic: string, cb: (data: object) => void): void;

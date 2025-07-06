@@ -39,7 +39,7 @@ onRenderMyFirstMicrofrontend(async (host, context) => {
     host.innerHTML = '<div>My Microfrontend 1</div>';
     return {
         onRemove: () => {
-            host.innerHTML = '';
+            // ...
         }
     }
 });
@@ -60,7 +60,7 @@ import {startMyFirstMicrofrontend} from './_generated/microfrontendClients';
 
 const hostElement = document.getElementById('root');
 
-startMyFirstMicrofrontend('https://my-microfrontend-server.com', hostElement, {
+const {close, messages} = await startMyFirstMicrofrontend('https://my-microfrontend-server.com', hostElement, {
     // id: '1',
     // lang: 'en',
     // user,
@@ -69,6 +69,9 @@ startMyFirstMicrofrontend('https://my-microfrontend-server.com', hostElement, {
     },
     // messageBus,
 });
+
+// Send a message to the Microfrontend
+messages.publish('topic', {});
 ```
 
 Supported additionalProperties:

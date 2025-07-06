@@ -1,4 +1,18 @@
 
+<% if (def.microfrontends[i].messages && Object.keys(def.microfrontends[i].messages).length > 0) { %>
+type Microfrontend<%-i+1-%>MessageBus = {
+    <% Object.keys(def.microfrontends[i].messages).forEach((topic, idx) => { %>
+    <% if (def.microfrontends[i].messages[topic].subscribe) { %>
+    publish(topic: '<%-topic-%>%>', data: <%-messageSchemaTypes[idx][topic].ifName-%>): void;
+    <% } %>
+    <% if (def.microfrontends[i].messages[topic].publish) { %>
+    subscribe(topic: '<%-topic-%>%>', cb: (data: <%-messageSchemaTypes[idx][topic].ifName-%>) => void): void;
+    unsubscribe(topic: '<%-topic-%>%>', cb: (data: <%-messageSchemaTypes[idx][topic].ifName-%>) => void): void;
+    <% } %>
+    <% }) %>
+};
+<% } %>
+
 // Start function for Microfrontend: <%-def.microfrontends[i].name%>
 export async function start<%-safeMicrofrontendNames[i]-%>(serverUrl: string, hostElement: HTMLElement, context: Microfrontend<%-i+1-%>Context) {
     // Load resources
@@ -32,5 +46,15 @@ export async function start<%-safeMicrofrontendNames[i]-%>(serverUrl: string, ho
     hostElement = hostElement.attachShadow({ mode: "open" }).getRootNode() as HTMLElement;
     <% } %>
 
-    await renderFunction(hostElement, context);
+    const lifecycleHooks = await renderFunction(hostElement, context);
+
+    return {
+        close: async () => {
+            await lifecycleHooks?.onRemove();
+            hostElement.innerHTML = '';
+        },
+        <% if (def.microfrontends[i].messages && Object.keys(def.microfrontends[i].messages).length > 0) { %>
+        messages: context.messageBus as Microfrontend<%-i+1-%>MessageBus,
+        <% } %>
+    };
 }
