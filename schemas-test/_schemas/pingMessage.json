@@ -1,0 +1,11 @@
+{
+  "$id": "https://my-company.com/messages/ping",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "ping": {
+      "const": true
+    }
+  },
+  "additionalProperties": false
+}

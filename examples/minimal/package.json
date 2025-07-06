@@ -1,0 +1,21 @@
+{
+  "name": "@open-microfrontends/examples-minimal1",
+  "version": "1.0.0",
+  "type": "module",
+  "private": true,
+  "engines": {
+    "node": ">=22"
+  },
+  "devDependencies": {
+    "cpy-cli": "^5.0.0",
+    "typescript": "^5.8.3",
+    "@types/node": "22.13.14",
+    "@open-microfrontends/open-microfrontends-generator": "file:../../generator"
+  },
+  "scripts": {
+    "generate": "omg microfrontends.yaml microfrontends/_generated -t renderersPlain,mashroomPluginConfig -a mashroomCategory=Demo && omg microfrontends.yaml test/_generated -t clientsPlain",
+    "type-check": "tsc --noEmit",
+    "build": "tsc && cpy test/index.html dist/test --flat",
+    "start": "npm run build && node dist/microfrontends/server"
+  }
+}
