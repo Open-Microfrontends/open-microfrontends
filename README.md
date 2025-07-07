@@ -114,7 +114,9 @@ Check out the [examples](./examples) folder.
 ## TODO
 
  * Write formal spec
- * Complete generator templates
+ * Generator 
+   * Complete templates
+   * Introduce some output file name suffix to avoid conflicts with multiple definitions?
  * OpenMicrofrontends Registry (OMIR)
     * K8S controller based on Deployment annotations 
    ```yaml 

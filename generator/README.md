@@ -91,9 +91,18 @@ Supported additionalProperties:
 
 Generates a *microfrontendClients.ts* file that contains functions to launch the Microfrontends within 
 a [Mashroom Portal](https://www.mashroom-server.com) page. 
-Or even from within another Microfrontend if you are using Microfrontends as building blocks for a Microfrontend (composite). 
+Typically, the generated started would be used within another Microfrontend to create a *Composite Microfrontend*. 
 
-TODO
+```ts
+import {startMyFirstMicrofrontend} from './_generated/microfrontendClients';
+
+const {id, close, messages} = await startMyFirstMicrofrontend('hostElementId', {
+    welcomeMessage: 'Microfrontend Demo!',
+});
+
+// Send a message to the Microfrontend
+messages.publish('topic', {});
+```
 
 ### ssrRoutesNode
 

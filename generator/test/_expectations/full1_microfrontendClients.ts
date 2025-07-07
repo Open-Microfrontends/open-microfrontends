@@ -103,8 +103,8 @@ type Microfrontend1Context = {
 
     
 
-type Microfrontend1MessageBus = {
-    
+type Microfrontend1ClientMessageBus = {
+
     
     publish(topic: 'ping', data: Microfrontend1TopicPing): void;
     
@@ -112,10 +112,11 @@ type Microfrontend1MessageBus = {
     subscribe(topic: 'ping', cb: (data: Microfrontend1TopicPing) => void): void;
     unsubscribe(topic: 'ping', cb: (data: Microfrontend1TopicPing) => void): void;
     
-    
+
 };
 
 
+    
 // Start function for Microfrontend: My First Microfrontend
 export async function startMyFirstMicrofrontend(serverUrl: string, hostElement: HTMLElement, context: Microfrontend1Context) {
     // Load resources
@@ -157,7 +158,7 @@ export async function startMyFirstMicrofrontend(serverUrl: string, hostElement: 
             hostElement.innerHTML = '';
         },
         
-        messages: context.messageBus as Microfrontend1MessageBus,
+        messages: context.messageBus as Microfrontend1ClientMessageBus,
         
     };
 }

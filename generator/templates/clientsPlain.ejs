@@ -58,6 +58,7 @@ function toFullUrl(...parts: Array<string>): string {
 }
 
 <% for (let i = 0; i < def.microfrontends.length; i ++) { -%>
-    <%- include('_clientContexts', {i, def, configSchemaTypes, messageSchemaTypes}) %>
-    <%- include('_startFunctions', {i, def, safeMicrofrontendNames, additionalProperties}) %>
+    <%- include('_clientContext', {i, def, configSchemaTypes, messageSchemaTypes}) %>
+    <%- include('_clientMessageBus', {i, def}) %>
+    <%- include('_startFunctionPlain', {i, def, safeMicrofrontendNames, additionalProperties}) %>
 <% } -%>

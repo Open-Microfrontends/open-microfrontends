@@ -21,6 +21,6 @@
 <%- include('_globalTypes') %>
 
 <% for (let i = 0; i < def.microfrontends.length; i ++) { -%>
-<%- include('_renderContexts', {i, def, configSchemaTypes, messageSchemaTypes}) %>
-<%- include('_renderFunctions', {i, def, safeMicrofrontendNames}) %>
+<%- include('_renderContext', {i, def, configSchemaTypes, messageSchemaTypes}) %>
+<%- include('_renderFunctionPlain', {i, def, safeMicrofrontendNames}) %>
 <% } -%>
