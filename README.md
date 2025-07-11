@@ -110,26 +110,3 @@ messages.publish('ping', { ping: true });
 ## Examples
 
 Check out the [examples](./examples) folder.
-
-## TODO
-
- * Write formal spec
- * Generator 
-   * Complete templates
-   * Introduce some output file name suffix to avoid conflicts with multiple definitions?
- * OpenMicrofrontends Registry (OMIR)
-    * K8S controller based on Deployment annotations 
-   ```yaml 
-   apiVersion: apps/v1
-   kind: Deployment
-   metadata:
-     name: microfrontend-demo1
-     annotations:
-      open-microfrontends.org/microfrontends: "true"
-      open-microfrontends.org/definition: "/microfrontends.yaml"
-   spec:
-     replicas: 2 
-   ```
- * Web Site
- * Register schema in the online JSON Schema Store (https://github.com/SchemaStore/schemastore/blob/master/src/api/json/catalog.json)
-    * enables automatic validation in IDEs for microfrontends.yaml (or whatever pattern) 
