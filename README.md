@@ -57,9 +57,9 @@ microfrontends:
         required: ["ping"]
 ```
 
-You can use the [OpenMicrofrontends Generator](./generator) to build Typescript types and render/start functions.
+You can use the [OpenMicrofrontends Generator](https://github.com/Open-Microfrontends/open-microfrontends-generator) to build Typescript types and render/start functions.
 
-A render function based on the *renderersPlain* template would look like this:
+A render function based on the *renderersPlainJS* template would look like this:
 
 ```ts
 import {onRenderMyFirstMicrofrontend} from './_generated/microfrontendsRenderers';
@@ -85,10 +85,10 @@ onRenderMyFirstMicrofrontend(async (host, context) => {
 All you need now is to put the code above into your index file, bundle it for web and add a server that provides 
 it at /public/app1.js (for the example above).
 
-For the client side with a start function based on the *clientsPlain* template you would start the *Microfrontend* like this:
+For the client side with a start function based on the *hostIntegrationsBrowser* template, you would start the *Microfrontend* like this:
 
 ```ts
-import {startMyFirstMicrofrontend} from './_generated/microfrontendClients';
+import {startMyFirstMicrofrontend} from './_generated/microfrontendStarters';
 
 const hostElement = document.getElementById('root');
 
@@ -109,4 +109,4 @@ messages.publish('ping', { ping: true });
 
 ## Examples
 
-Check out the [examples](./examples) folder.
+Check out the [OpenMicrofrontends Examples](https://github.com/Open-Microfrontends/open-microfrontends-examples) repository.
