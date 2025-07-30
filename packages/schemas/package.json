@@ -1,0 +1,33 @@
+{
+  "name": "@open-microfrontends/spec-schemas",
+  "author": "OpenMicrofrontends Contributers",
+  "license": "MIT",
+  "version": "0.0.1",
+  "description": "Open specification of micro-frontends",
+  "private": true,
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Open-Microfrontends/open-microfrontends.git"
+  },
+  "type": "module",
+  "scripts": {
+    "test": "jest",
+    "validate:types": "tsc --noEmit",
+    "validate:format": "prettier --check json test",
+    "validate:lint": "eslint",
+    "validate": "npm run validate:types && npm run validate:format && npm run validate:lint",
+    "fix:format": "prettier --write json test",
+    "fix:lint": "eslint --fix",
+    "fix": "npm run fix:format && npm run fix:lint"
+  },
+  "devDependencies": {
+    "ajv": "^8.17.1",
+    "ajv-formats": "^3.0.1"
+  },
+  "jest": {
+    "testRegex": "(\\.(test|spec))\\.ts$",
+    "transform": {
+      ".(ts|tsx)$": "ts-jest"
+    }
+  }
+}
