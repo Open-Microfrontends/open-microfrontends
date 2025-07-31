@@ -1,6 +1,6 @@
 <mxfile host="65bd71144e">
     <diagram id="KUuJvspbrfdLZTwjdvjz" name="Page-1">
-        <mxGraphModel dx="2195" dy="1235" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="827" pageHeight="1169" math="0" shadow="0">
+        <mxGraphModel dx="2510" dy="1520" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="827" pageHeight="1169" math="0" shadow="0">
             <root>
                 <mxCell id="0"/>
                 <mxCell id="1" parent="0"/>
@@ -44,9 +44,6 @@
                     <mxGeometry x="-0.3143" y="-1" relative="1" as="geometry">
                         <mxPoint as="offset"/>
                     </mxGeometry>
-                </mxCell>
-                <mxCell id="33" value="&lt;ul&gt;&lt;li&gt;Based on the OpenMicrofrontend Specs, BFFs are discoved&amp;nbsp;&lt;/li&gt;&lt;li&gt;Implements security mechanisms&lt;/li&gt;&lt;li&gt;Proxies requests to BFF (at least for loading the Microfrontends)&lt;/li&gt;&lt;/ul&gt;&lt;div&gt;&lt;br&gt;&lt;/div&gt;" style="shape=note;whiteSpace=wrap;html=1;backgroundOutline=1;darkOpacity=0.05;align=left;" parent="1" vertex="1">
-                    <mxGeometry x="1130" y="260" width="240" height="150" as="geometry"/>
                 </mxCell>
                 <mxCell id="10" style="edgeStyle=none;html=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" parent="1" source="8" target="7" edge="1">
                     <mxGeometry relative="1" as="geometry"/>
