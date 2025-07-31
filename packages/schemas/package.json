@@ -1,9 +1,9 @@
 {
-  "name": "@open-microfrontends/spec-schemas",
+  "name": "@open-microfrontends/schemas",
   "author": "OpenMicrofrontends Contributers",
   "license": "MIT",
-  "version": "0.0.1",
-  "description": "Open specification of micro-frontends",
+  "version": "1.0.0",
+  "description": "OpenMicrofrontends JSON-Schemas",
   "private": true,
   "repository": {
     "type": "git",

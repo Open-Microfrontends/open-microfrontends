@@ -22,7 +22,6 @@
       "name": "X-SECRET-KEY"
     }
   },
-  "permissions": ["grunt", "admin"],
   "microfrontends": [
     {
       "name": "My First Microfrontend",
@@ -31,10 +30,8 @@
         "de": "Mein erstes Microfrontend"
       },
       "description": "test",
-      "security": [{ "GenericBearer": [] }],
-      "view": {
-        "security": [{ "SpecialViewOID": [] }]
-      },
+      "frontendPermissions": ["perm1", "perm2"],
+      "security": [{ "SpecialViewOID": [] }],
       "resources": {
         "js": ["app.js"],
         "css": ["app.css"]

@@ -1,16 +1,16 @@
 {
-  "name": "@open-microfrontends/spec",
+  "name": "@open-microfrontends/parent",
   "author": "OpenMicrofrontends Contributers",
   "license": "MIT",
-  "version": "0.0.1",
-  "description": "Open specification of micro-frontends",
+  "version": "1.0.0",
+  "description": "OpenMicrofrontends specification",
   "private": true,
   "repository": {
     "type": "git",
     "url": "git+https://github.com/Open-Microfrontends/open-microfrontends.git"
   },
   "workspaces": [
-    "packages/schemas"
+    "packages/*"
   ],
   "scripts": {
     "validate": "npm run --workspaces --if-present validate",

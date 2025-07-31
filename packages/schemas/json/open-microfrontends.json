@@ -184,25 +184,22 @@
         "security": {
           "$ref": "#/$defs/Security"
         },
-        "view": {
-          "description": "Configuration related to viewing this microfrontend",
-          "type": "object",
-          "properties": {
-            "security": {
-              "$ref": "#/$defs/Security"
-            }
-          },
-          "additionalProperties": false
-        },
         "resources": {
           "$ref": "#/$defs/Resources"
         },
         "paths": {
           "$ref": "#/$defs/Paths"
         },
+        "frontendPermissions": {
+          "description": "Defines all user-permissions used within this microfrontend",
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
         "globalLaunchFunction": {
           "type": "string",
-          "description": "The name of the function that can be used in the browser to launch this Microfrontend"
+          "description": "The name of the function that can be used in the browser to launch this microfrontend"
         },
         "apiProxies": {
           "$ref": "#/$defs/APIProxy"
@@ -522,13 +519,6 @@
       "type": "object",
       "additionalProperties": {
         "$ref": "#/$defs/_EXTERNAL/_OPEN_API/security-scheme-or-reference"
-      }
-    },
-    "permissions": {
-      "description": "Defines all user-permissions used with the microfrontends",
-      "type": "array",
-      "items": {
-        "type": "string"
       }
     },
     "openMicrofrontends": {
