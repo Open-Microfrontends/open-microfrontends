@@ -212,7 +212,7 @@
                 <mxCell id="59" value="" style="ellipse;whiteSpace=wrap;html=1;aspect=fixed;fontColor=#949494;strokeColor=#737373;" vertex="1" parent="1">
                     <mxGeometry x="-40" y="385" width="50" height="50" as="geometry"/>
                 </mxCell>
-                <mxCell id="67" value="Running in&amp;nbsp; in Browser" style="text;strokeColor=none;align=center;fillColor=none;html=1;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontSize=16;fontStyle=1" vertex="1" parent="1">
+                <mxCell id="67" value="Running in Browser" style="text;strokeColor=none;align=center;fillColor=none;html=1;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontSize=16;fontStyle=1" vertex="1" parent="1">
                     <mxGeometry x="-50" y="340" width="200" height="30" as="geometry"/>
                 </mxCell>
                 <mxCell id="69" value="Your Environment" style="text;strokeColor=none;align=center;fillColor=none;html=1;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontSize=16;fontStyle=1" vertex="1" parent="1">
