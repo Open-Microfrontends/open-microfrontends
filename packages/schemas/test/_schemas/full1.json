@@ -8,18 +8,18 @@
     }
   ],
   "securitySchemes": {
-    "GenericBearer": {
+    "BasicAuth": {
+      "type": "http",
+      "scheme": "basic"
+    },
+    "BearerAuth": {
       "type": "http",
       "scheme": "bearer"
     },
-    "SpecialViewOID": {
-      "type": "openIdConnect",
-      "openIdConnectUrl": "https://connect.com"
-    },
-    "SpecialProxyKey": {
+    "ApiKeyAuth": {
       "type": "apiKey",
       "in": "header",
-      "name": "X-SECRET-KEY"
+      "name": "X-API-Key"
     }
   },
   "microfrontends": [
@@ -31,7 +31,7 @@
       },
       "description": "test",
       "frontendPermissions": ["perm1", "perm2"],
-      "security": [{ "SpecialViewOID": [] }],
+      "security": [{ "BasicAuth": [] }],
       "resources": {
         "js": ["app.js"],
         "css": ["app.css"]
@@ -44,7 +44,7 @@
       "apiProxies": {
         "proxy1": {
           "url": "https://test.com/foo",
-          "security": [{ "SpecialProxyKey": [] }]
+          "security": [{ "ApiKeyAuth": [] }]
         },
         "proxy2": "ws://test2.com/bar"
       },

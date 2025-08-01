@@ -4,16 +4,16 @@ servers:
   - url: http://my-test-server.com
     description: Test Server
 securitySchemes:
-  GenericBearer:
+  BasicAuth:
+    type: http
+    scheme: basic
+  BearerAuth:
     type: http
     scheme: bearer
-  SpecialViewOID:
-    type: openIdConnect
-    openIdConnectUrl: https://connect.com
-  SpecialProxyKey:
+  ApiKeyAuth:
     type: apiKey
     in: header
-    name: X-SECRET-KEY
+    name: X-API-Key
 microfrontends:
   - name: My First Microfrontend
     title:
@@ -24,7 +24,7 @@ microfrontends:
       - perm1
       - perm2
     security:
-      - SpecialViewOID: []
+      - BasicAuth: []
     resources:
       js:
         - app.js
@@ -38,7 +38,7 @@ microfrontends:
       proxy1:
         url: https://test.com/foo
         security:
-          - SpecialProxyKey: []
+          - ApiKeyAuth: []
       proxy2: ws://test2.com/bar
     config:
       schema:
