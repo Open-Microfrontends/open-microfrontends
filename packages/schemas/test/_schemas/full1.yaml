@@ -14,20 +14,17 @@ securitySchemes:
     type: apiKey
     in: header
     name: X-SECRET-KEY
-permissions:
-  - grunt
-  - admin
 microfrontends:
   - name: My First Microfrontend
     title:
       en: My First Microfrontend
       de: Mein erstes Microfrontend
     description: test
+    frontendPermissions:
+      - perm1
+      - perm2
     security:
-      - GenericBearer: []
-    view:
-      security:
-        - SpecialViewOID: []
+      - SpecialViewOID: []
     resources:
       js:
         - app.js
@@ -68,4 +65,9 @@ microfrontends:
       MY_COCKPIT_CAPABILITIES_META:
         businessEntity: Customer
         contentType: overview
-      MASHROOM_EXTENSION1: foo
+      MASHROOM_FRONTEND_PERMISSION_MAPPING:
+        perm1:
+          - role1
+        perm2:
+          - role2
+          - Administrator

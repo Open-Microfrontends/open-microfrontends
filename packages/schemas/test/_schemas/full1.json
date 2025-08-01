@@ -83,7 +83,10 @@
           "businessEntity": "Customer",
           "contentType": "overview"
         },
-        "MASHROOM_EXTENSION1": "foo"
+        "MASHROOM_FRONTEND_PERMISSION_MAPPING": {
+          "perm1": ["role1"],
+          "perm2": ["role2", "Administrator"]
+        }
       }
     }
   ]
