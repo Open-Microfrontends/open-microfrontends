@@ -1,4 +1,3 @@
-
 # OpenMicrofrontends 
 
 This project aims to provide a formal specification for *Microfrontends* provided by a server.
