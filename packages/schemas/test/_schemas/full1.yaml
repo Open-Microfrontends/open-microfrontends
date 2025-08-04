@@ -31,8 +31,8 @@ microfrontends:
       css:
         - app.css
     paths:
-      resourcesBase: '/'
-      ssrHtml: '/ssr'
+      resourcesBase: /
+      ssrHtml: /ssr
     globalLaunchFunction: startMyFirstMicrofrontend
     apiProxies:
       proxy1:
