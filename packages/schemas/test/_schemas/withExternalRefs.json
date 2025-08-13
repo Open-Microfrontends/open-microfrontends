@@ -15,12 +15,14 @@
         "de": "Mein erstes Microfrontend"
       },
       "description": "test",
-      "resources": {
-        "js": ["app.js"],
-        "css": ["app.css"]
+      "assets": {
+        "initial": {
+          "js": ["app.js"],
+          "css": ["app.css"]
+        }
       },
       "paths": {
-        "resourcesBase": "/",
+        "assetsBase": "/",
         "ssrHtml": "/ssr"
       },
       "globalLaunchFunction": "startMyFirstMicrofrontend",

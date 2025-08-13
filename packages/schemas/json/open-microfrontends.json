@@ -34,6 +34,10 @@
       "type": "string",
       "pattern": "^[a-z].*\\.css$"
     },
+    "RelativeJsonPath": {
+      "type": "string",
+      "pattern": "^[a-z].*\\.json$"
+    },
     "RelativeWebPath": {
       "type": "string",
       "pattern": "^/[a-zA-Z0-9-_/]*$"
@@ -58,7 +62,21 @@
       "required": ["url"],
       "additionalProperties": false
     },
-    "Resources": {
+    "Assets": {
+      "type": "object",
+      "properties": {
+        "initial": {
+          "$ref": "#/$defs/AssetsInitial",
+          "description": "The initial Microfrontend assets"
+        },
+        "buildManifest":{
+          "$ref": "#/$defs/RelativeJsonPath",
+          "description": "Path to a build manifest containing a 'version' or 'timestamp' property that can be used by the Application Host for cache busting"
+        }
+      },
+      "required": ["initial"]
+    },
+    "AssetsInitial": {
       "type": "object",
       "properties": {
         "js": {
@@ -66,14 +84,14 @@
           "items": {
             "$ref": "#/$defs/RelativeJsPath"
           },
-          "description": "A list of JS resources required to start the Microservice"
+          "description": "A list of JS assets"
         },
         "css": {
           "type": "array",
           "items": {
             "$ref": "#/$defs/RelativeCssPath"
           },
-          "description": "A list of CSS resources that should be loaded"
+          "description": "A list of CSS assets"
         }
       },
       "required": ["js"],
@@ -82,16 +100,16 @@
     "Paths": {
       "type": "object",
       "properties": {
-        "resourcesBase": {
+        "assetsBase": {
           "$ref": "#/$defs/RelativeWebPath",
-          "description": "The base path for the required resources"
+          "description": "The base path for the required assets"
         },
         "ssrHtml": {
           "$ref": "#/$defs/RelativeWebPath",
           "description": "The path to generate the initial HTML for Hybrid Rendering"
         }
       },
-      "required": ["resourcesBase"],
+      "required": ["assetsBase"],
       "additionalProperties": false
     },
     "Security": {
@@ -184,8 +202,8 @@
         "security": {
           "$ref": "#/$defs/Security"
         },
-        "resources": {
-          "$ref": "#/$defs/Resources"
+        "assets": {
+          "$ref": "#/$defs/Assets"
         },
         "paths": {
           "$ref": "#/$defs/Paths"
@@ -214,7 +232,7 @@
           "$ref": "#/$defs/Annotations"
         }
       },
-      "required": ["name", "resources", "paths", "globalLaunchFunction"],
+      "required": ["name", "assets", "paths", "globalLaunchFunction"],
       "additionalProperties": false
     },
     "_EXTERNAL": {

@@ -25,13 +25,15 @@ microfrontends:
       - perm2
     security:
       - BasicAuth: []
-    resources:
-      js:
-        - app.js
-      css:
-        - app.css
+    assets:
+      initial:
+        js:
+          - app.js
+        css:
+          - app.css
+      buildManifest: package.json
     paths:
-      resourcesBase: /
+      assetsBase: /
       ssrHtml: /ssr
     globalLaunchFunction: startMyFirstMicrofrontend
     apiProxies:

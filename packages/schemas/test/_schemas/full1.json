@@ -32,12 +32,15 @@
       "description": "test",
       "frontendPermissions": ["perm1", "perm2"],
       "security": [{ "BasicAuth": [] }],
-      "resources": {
-        "js": ["app.js"],
-        "css": ["app.css"]
+      "assets": {
+        "initial": {
+          "js": ["app.js"],
+          "css": ["app.css"]
+        },
+        "buildManifest": "package.json"
       },
       "paths": {
-        "resourcesBase": "/",
+        "assetsBase": "/",
         "ssrHtml": "/ssr"
       },
       "globalLaunchFunction": "startMyFirstMicrofrontend",
