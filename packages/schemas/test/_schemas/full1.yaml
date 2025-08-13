@@ -31,7 +31,7 @@ microfrontends:
           - app.js
         css:
           - app.css
-      buildManifest: package.json
+      buildManifest: build.yaml
     paths:
       assetsBase: /
       ssrHtml: /ssr

@@ -34,9 +34,9 @@
       "type": "string",
       "pattern": "^[a-z].*\\.css$"
     },
-    "RelativeJsonPath": {
+    "RelativeJsonOrYamlPath": {
       "type": "string",
-      "pattern": "^[a-z].*\\.json$"
+      "pattern": "^[a-z].*\\.(json|yaml)$"
     },
     "RelativeWebPath": {
       "type": "string",
@@ -70,7 +70,7 @@
           "description": "The initial Microfrontend assets"
         },
         "buildManifest": {
-          "$ref": "#/$defs/RelativeJsonPath",
+          "$ref": "#/$defs/RelativeJsonOrYamlPath",
           "description": "Path to a build manifest containing a 'version' or 'timestamp' property that can be used by the Application Host for cache busting"
         }
       },
