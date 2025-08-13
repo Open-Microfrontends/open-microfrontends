@@ -69,7 +69,7 @@
           "$ref": "#/$defs/AssetsInitial",
           "description": "The initial Microfrontend assets"
         },
-        "buildManifest":{
+        "buildManifest": {
           "$ref": "#/$defs/RelativeJsonPath",
           "description": "Path to a build manifest containing a 'version' or 'timestamp' property that can be used by the Application Host for cache busting"
         }
