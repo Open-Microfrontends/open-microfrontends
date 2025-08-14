@@ -39,7 +39,9 @@ The API a Microfrontend uses to fetch data or perform actions. This can be a RES
 
 
 ### Backend for Frontend (BFF)
-A Backend API which is deployed and running on Microfrontend Server. It provides a tailored API for the Microfrontend, allowing it to access backend services without exposing the entire backend services to the Microfrontend.
+A Backend API which is deployed and running on Microfrontend Server. 
+
+It provides a tailored API for the Microfrontend, allowing it to access backend services without exposing the entire backend services to the Microfrontend.
 
 
 ### OpenMicrofrontends
@@ -48,6 +50,7 @@ A Meta Spec to describe Microfrontends and how to load and interact with them.
 
 ### OpenMicrofrontends Spec
 The Spec that describes a Microfrontend.
+
 It is used to generate type-safe Renderers, Starters and Host Backend Integrations. It is also intended to be exposed by the Microfrontend Server so Host Application can dynamically register Microfrontend and react to changes after deployments.
 
 
