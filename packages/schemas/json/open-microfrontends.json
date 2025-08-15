@@ -65,6 +65,10 @@
     "Assets": {
       "type": "object",
       "properties": {
+        "basePath": {
+          "$ref": "#/$defs/RelativeWebPath",
+          "description": "The base path for assets"
+        },
         "initial": {
           "$ref": "#/$defs/InitialAssets",
           "description": "The initial Microfrontend assets"
@@ -97,19 +101,15 @@
       "required": ["js"],
       "additionalProperties": false
     },
-    "Paths": {
+    "SSR": {
       "type": "object",
       "properties": {
-        "assetsBase": {
-          "$ref": "#/$defs/RelativeWebPath",
-          "description": "The base path for the required assets"
-        },
-        "ssrHtml": {
+        "initialHtmlPath": {
           "$ref": "#/$defs/RelativeWebPath",
           "description": "The path to generate the initial HTML for Hybrid Rendering"
         }
       },
-      "required": ["assetsBase"],
+      "required": ["initialHtmlPath"],
       "additionalProperties": false
     },
     "Security": {
@@ -205,8 +205,8 @@
         "assets": {
           "$ref": "#/$defs/Assets"
         },
-        "paths": {
-          "$ref": "#/$defs/Paths"
+        "ssr": {
+          "$ref": "#/$defs/SSR"
         },
         "frontendPermissions": {
           "description": "Defines all user-permissions used within this microfrontend",
@@ -232,7 +232,7 @@
           "$ref": "#/$defs/Annotations"
         }
       },
-      "required": ["name", "assets", "paths", "globalLaunchFunction"],
+      "required": ["name", "assets", "globalLaunchFunction"],
       "additionalProperties": false
     },
     "_EXTERNAL": {

@@ -26,15 +26,15 @@ microfrontends:
     security:
       - BasicAuth: []
     assets:
+      basePath: /
       initial:
         js:
           - app.js
         css:
           - app.css
       buildManifest: build.yaml
-    paths:
-      assetsBase: /
-      ssrHtml: /ssr
+    ssr:
+      initialHtmlPath: /ssr
     globalLaunchFunction: startMyFirstMicrofrontend
     apiProxies:
       proxy1:

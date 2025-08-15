@@ -33,15 +33,15 @@
       "frontendPermissions": ["perm1", "perm2"],
       "security": [{ "BasicAuth": [] }],
       "assets": {
+        "basePath": "/",
         "initial": {
           "js": ["app.js"],
           "css": ["app.css"]
         },
         "buildManifest": "package.json"
       },
-      "paths": {
-        "assetsBase": "/",
-        "ssrHtml": "/ssr"
+      "ssr": {
+        "initialHtmlPath": "/ssr"
       },
       "globalLaunchFunction": "startMyFirstMicrofrontend",
       "apiProxies": {

@@ -16,14 +16,11 @@
       },
       "description": "test",
       "assets": {
+        "basePath": "/",
         "initial": {
           "js": ["app.js"],
           "css": ["app.css"]
         }
-      },
-      "paths": {
-        "assetsBase": "/",
-        "ssrHtml": "/ssr"
       },
       "globalLaunchFunction": "startMyFirstMicrofrontend",
       "apiProxies": {
