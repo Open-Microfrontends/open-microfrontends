@@ -1,0 +1,19 @@
+{
+  "name": "@open-microfrontends/spec",
+  "description": "OpenMicrofrontends Specification",
+  "author": "OpenMicrofrontends Contributers",
+  "private": true,
+  "license": "MIT",
+  "version": "1.0.0",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Open-Microfrontends/open-microfrontends.git"
+  },
+  "type": "module",
+  "scripts": {
+    "build": "node scripts/createReSpecBaseHtml.js && respec --no-sandbox --src tmp/respec_base.html --out dist/OpenMicrofrontends_Specification.html"
+  },
+  "devDependencies": {
+    "respec": "^35.5.0"
+  }
+}

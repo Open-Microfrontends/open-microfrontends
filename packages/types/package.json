@@ -1,0 +1,20 @@
+{
+  "name": "@open-microfrontends/types",
+  "description": "OpenMicrofrontends TypeScript Types",
+  "author": "OpenMicrofrontends Contributers",
+  "license": "MIT",
+  "version": "1.0.0",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Open-Microfrontends/open-microfrontends.git"
+  },
+  "type": "module",
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+  },
+  "devDependencies": {
+    "@open-microfrontends/schemas": "*"
+  }
+}

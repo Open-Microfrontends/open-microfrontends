@@ -1,15 +1,17 @@
 {
   "name": "@open-microfrontends/schemas",
+  "description": "OpenMicrofrontends JSON-Schemas",
   "author": "OpenMicrofrontends Contributers",
   "license": "MIT",
   "version": "1.0.0",
-  "description": "OpenMicrofrontends JSON-Schemas",
-  "private": true,
   "repository": {
     "type": "git",
     "url": "git+https://github.com/Open-Microfrontends/open-microfrontends.git"
   },
   "type": "module",
+  "files": [
+    "dist"
+  ],
   "scripts": {
     "test": "jest",
     "validate:types": "tsc --noEmit",
@@ -18,11 +20,13 @@
     "validate": "npm run validate:types && npm run validate:format && npm run validate:lint",
     "fix:format": "prettier --write json test",
     "fix:lint": "eslint --fix",
-    "fix": "npm run fix:format && npm run fix:lint"
+    "fix": "npm run fix:format && npm run fix:lint",
+    "build": "cpy json/open-microfrontends.json dist --flat"
   },
   "devDependencies": {
     "ajv": "^8.17.1",
-    "ajv-formats": "^3.0.1"
+    "ajv-formats": "^3.0.1",
+    "cpy-cli": "^6.0.0"
   },
   "jest": {
     "testRegex": "(\\.(test|spec))\\.ts$",
