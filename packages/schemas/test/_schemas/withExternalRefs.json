@@ -15,15 +15,14 @@
         "de": "Mein erstes Microfrontend"
       },
       "description": "test",
-      "resources": {
-        "js": ["app.js"],
-        "css": ["app.css"]
+      "assets": {
+        "basePath": "/",
+        "initial": {
+          "js": ["app.js"],
+          "css": ["app.css"]
+        }
       },
-      "paths": {
-        "resourcesBase": "/",
-        "ssrHtml": "/ssr"
-      },
-      "globalLaunchFunction": "startMyFirstMicrofrontend",
+      "rendererFunctionName": "startMyFirstMicrofrontend",
       "apiProxies": {
         "proxy1": "https://test.com/foo",
         "proxy2": "ws://test2.com/bar"

@@ -34,6 +34,10 @@
       "type": "string",
       "pattern": "^[a-z].*\\.css$"
     },
+    "RelativeJsonOrYamlPath": {
+      "type": "string",
+      "pattern": "^[a-z].*\\.(json|yaml)$"
+    },
     "RelativeWebPath": {
       "type": "string",
       "pattern": "^/[a-zA-Z0-9-_/]*$"
@@ -58,7 +62,25 @@
       "required": ["url"],
       "additionalProperties": false
     },
-    "Resources": {
+    "Assets": {
+      "type": "object",
+      "properties": {
+        "basePath": {
+          "$ref": "#/$defs/RelativeWebPath",
+          "description": "The base path for assets (Default: /)"
+        },
+        "initial": {
+          "$ref": "#/$defs/InitialAssets",
+          "description": "The initial Microfrontend assets"
+        },
+        "buildManifest": {
+          "$ref": "#/$defs/RelativeJsonOrYamlPath",
+          "description": "Path to a build manifest containing a 'version' or 'timestamp' property that can be used by the Application Host for cache busting"
+        }
+      },
+      "required": ["initial"]
+    },
+    "InitialAssets": {
       "type": "object",
       "properties": {
         "js": {
@@ -66,32 +88,28 @@
           "items": {
             "$ref": "#/$defs/RelativeJsPath"
           },
-          "description": "A list of JS resources required to start the Microservice"
+          "description": "A list of JS assets"
         },
         "css": {
           "type": "array",
           "items": {
             "$ref": "#/$defs/RelativeCssPath"
           },
-          "description": "A list of CSS resources that should be loaded"
+          "description": "A list of CSS assets"
         }
       },
       "required": ["js"],
       "additionalProperties": false
     },
-    "Paths": {
+    "SSR": {
       "type": "object",
       "properties": {
-        "resourcesBase": {
+        "initialHtmlPath": {
           "$ref": "#/$defs/RelativeWebPath",
-          "description": "The base path for the required resources"
-        },
-        "ssrHtml": {
-          "$ref": "#/$defs/RelativeWebPath",
-          "description": "The path to generate the initial HTML for Hybrid Rendering"
+          "description": "The path of the route to generate the initial HTML for Hybrid Rendering"
         }
       },
-      "required": ["resourcesBase"],
+      "required": ["initialHtmlPath"],
       "additionalProperties": false
     },
     "Security": {
@@ -118,7 +136,7 @@
         }
       },
       "additionalProperties": false,
-      "description": "Defines private API endpoints the framework needs to provide relative paths for"
+      "description": "Defines private API endpoints the Host Application needs to provide relative paths for"
     },
     "Config": {
       "type": "object",
@@ -163,7 +181,7 @@
     "Annotations": {
       "type": "object",
       "additionalProperties": true,
-      "description": "Some annotations for the framework(s) consuming this spec"
+      "description": "Some annotations for Host Applications"
     },
     "Microfrontend": {
       "type": "object",
@@ -180,22 +198,22 @@
         "security": {
           "$ref": "#/$defs/Security"
         },
-        "resources": {
-          "$ref": "#/$defs/Resources"
+        "assets": {
+          "$ref": "#/$defs/Assets"
         },
-        "paths": {
-          "$ref": "#/$defs/Paths"
+        "ssr": {
+          "$ref": "#/$defs/SSR"
         },
         "frontendPermissions": {
-          "description": "Defines all user-permissions used within this microfrontend",
+          "description": "Defines permissions used within this Microfrontend for fine grained security",
           "type": "array",
           "items": {
             "type": "string"
           }
         },
-        "globalLaunchFunction": {
+        "rendererFunctionName": {
           "type": "string",
-          "description": "The name of the function that can be used in the browser to launch this microfrontend"
+          "description": "The name of the function that can be used in the browser to start this Microfrontend"
         },
         "apiProxies": {
           "$ref": "#/$defs/APIProxy"
@@ -210,7 +228,7 @@
           "$ref": "#/$defs/Annotations"
         }
       },
-      "required": ["name", "resources", "paths", "globalLaunchFunction"],
+      "required": ["name", "assets", "rendererFunctionName"],
       "additionalProperties": false
     },
     "_EXTERNAL": {

@@ -32,15 +32,18 @@
       "description": "test",
       "frontendPermissions": ["perm1", "perm2"],
       "security": [{ "BasicAuth": [] }],
-      "resources": {
-        "js": ["app.js"],
-        "css": ["app.css"]
+      "assets": {
+        "basePath": "/",
+        "initial": {
+          "js": ["app.js"],
+          "css": ["app.css"]
+        },
+        "buildManifest": "package.json"
       },
-      "paths": {
-        "resourcesBase": "/",
-        "ssrHtml": "/ssr"
+      "ssr": {
+        "initialHtmlPath": "/ssr"
       },
-      "globalLaunchFunction": "startMyFirstMicrofrontend",
+      "rendererFunctionName": "startMyFirstMicrofrontend",
       "apiProxies": {
         "proxy1": {
           "url": "https://test.com/foo",

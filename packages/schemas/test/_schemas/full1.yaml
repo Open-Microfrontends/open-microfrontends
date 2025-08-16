@@ -25,15 +25,17 @@ microfrontends:
       - perm2
     security:
       - BasicAuth: []
-    resources:
-      js:
-        - app.js
-      css:
-        - app.css
-    paths:
-      resourcesBase: /
-      ssrHtml: /ssr
-    globalLaunchFunction: startMyFirstMicrofrontend
+    assets:
+      basePath: /
+      initial:
+        js:
+          - app.js
+        css:
+          - app.css
+      buildManifest: build.yaml
+    ssr:
+      initialHtmlPath: /ssr
+    rendererFunctionName: startMyFirstMicrofrontend
     apiProxies:
       proxy1:
         url: https://test.com/foo
