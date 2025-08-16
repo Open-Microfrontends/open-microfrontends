@@ -3,6 +3,14 @@ openMicrofrontends: 1.0.0
 servers:
   - url: http://my-test-server.com
     description: Test Server
+info:
+  title: OpenMicrofrontends Example
+  description: Example definition of microfrontends for testing
+  version: 1.0.0
+  contact:
+    author: OpenMicrofrontends
+    email: open.microfrontends@test.com
+    organization: OpenMicrofrontends
 securitySchemes:
   BasicAuth:
     type: http

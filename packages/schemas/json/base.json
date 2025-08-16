@@ -62,6 +62,39 @@
       "required": ["url"],
       "additionalProperties": false
     },
+    "ContactInfo": {
+      "type": "object",
+      "properties": {
+        "author": {
+          "type": "string"
+        },
+        "email": {
+          "type": "string",
+          "format": "email"
+        },
+        "organization": {
+          "type": "string"
+        }
+      }
+    },
+    "Info": {
+      "type": "object",
+      "properties": {
+        "title": {
+          "type": "string"
+        },
+        "description": {
+          "type": "string"
+        },
+        "version": {
+          "type": "string"
+        },
+        "contact": {
+          "$ref": "#/$defs/ContactInfo"
+        }
+      },
+      "additionalProperties": false
+    },
     "Assets": {
       "type": "object",
       "properties": {
@@ -242,6 +275,9 @@
   "properties": {
     "$schema": {
       "type": "string"
+    },
+    "info": {
+      "$ref": "#/$defs/Info"
     },
     "securitySchemes": {
       "TODO": "Copy the OpenAPI 'components.securitySchemes' schema into this object"
