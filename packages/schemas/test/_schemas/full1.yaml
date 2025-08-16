@@ -35,7 +35,7 @@ microfrontends:
       buildManifest: build.yaml
     ssr:
       initialHtmlPath: /ssr
-    globalLaunchFunction: startMyFirstMicrofrontend
+    rendererFunctionName: startMyFirstMicrofrontend
     apiProxies:
       proxy1:
         url: https://test.com/foo

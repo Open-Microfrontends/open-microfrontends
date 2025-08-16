@@ -9,7 +9,7 @@
           "js": ["app.js"]
         }
       },
-      "globalLaunchFunction": "startMyFirstMicrofrontend"
+      "rendererFunctionName": "startMyFirstMicrofrontend"
     }
   ]
 }

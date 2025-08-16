@@ -22,7 +22,7 @@
           "css": ["app.css"]
         }
       },
-      "globalLaunchFunction": "startMyFirstMicrofrontend",
+      "rendererFunctionName": "startMyFirstMicrofrontend",
       "apiProxies": {
         "proxy1": "https://test.com/foo",
         "proxy2": "ws://test2.com/bar"

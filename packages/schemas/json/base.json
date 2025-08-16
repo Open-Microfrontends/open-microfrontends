@@ -106,7 +106,7 @@
       "properties": {
         "initialHtmlPath": {
           "$ref": "#/$defs/RelativeWebPath",
-          "description": "The path to generate the initial HTML for Hybrid Rendering"
+          "description": "The path of the route to generate the initial HTML for Hybrid Rendering"
         }
       },
       "required": ["initialHtmlPath"],
@@ -136,7 +136,7 @@
         }
       },
       "additionalProperties": false,
-      "description": "Defines private API endpoints the framework needs to provide relative paths for"
+      "description": "Defines private API endpoints the Host Application needs to provide relative paths for"
     },
     "Config": {
       "type": "object",
@@ -181,7 +181,7 @@
     "Annotations": {
       "type": "object",
       "additionalProperties": true,
-      "description": "Some annotations for the framework(s) consuming this spec"
+      "description": "Some annotations for Host Applications"
     },
     "Microfrontend": {
       "type": "object",
@@ -205,15 +205,15 @@
           "$ref": "#/$defs/SSR"
         },
         "frontendPermissions": {
-          "description": "Defines all user-permissions used within this microfrontend",
+          "description": "Defines permissions used within this Microfrontend for fine grained security",
           "type": "array",
           "items": {
             "type": "string"
           }
         },
-        "globalLaunchFunction": {
+        "rendererFunctionName": {
           "type": "string",
-          "description": "The name of the function that can be used in the browser to launch this microfrontend"
+          "description": "The name of the function that can be used in the browser to start this Microfrontend"
         },
         "apiProxies": {
           "$ref": "#/$defs/APIProxy"
@@ -228,7 +228,7 @@
           "$ref": "#/$defs/Annotations"
         }
       },
-      "required": ["name", "assets", "globalLaunchFunction"],
+      "required": ["name", "assets", "rendererFunctionName"],
       "additionalProperties": false
     },
     "_EXTERNAL": {
