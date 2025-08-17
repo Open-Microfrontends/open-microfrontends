@@ -1,8 +1,5 @@
 '$schema': '../../json/open-microfrontends.json'
 openMicrofrontends: 1.0.0
-servers:
-  - url: http://my-test-server.com
-    description: Test Server
 info:
   title: OpenMicrofrontends Example
   description: Example definition of microfrontends for testing
@@ -11,6 +8,9 @@ info:
     author: OpenMicrofrontends
     email: open.microfrontends@test.com
     organization: OpenMicrofrontends
+servers:
+  - url: http://my-test-server.com
+    description: Test Server
 securitySchemes:
   BasicAuth:
     type: http
