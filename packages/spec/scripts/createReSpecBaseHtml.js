@@ -1,9 +1,9 @@
-import {resolve} from 'path';
-import {readFileSync, writeFileSync, mkdirSync} from 'fs';
+import { resolve } from 'path';
+import { readFileSync, writeFileSync, mkdirSync } from 'fs';
 
-const SPEC_FILE = "draft01.md";
-const SPEC_VERSION = "Draft 01";
-const SPEC_STATUS = "unofficial";
+const SPEC_FILE = 'draft01.md';
+const SPEC_VERSION = 'Draft 01';
+const SPEC_STATUS = 'unofficial';
 
 const spec = readFileSync(resolve(import.meta.dirname, '..', SPEC_FILE), 'utf-8');
 
@@ -33,19 +33,19 @@ ${spec}
 
 </body>
 </html>
-`
+`;
 
 const distDir = resolve(import.meta.dirname, '..', 'dist');
 const tmpDir = resolve(import.meta.dirname, '..', 'tmp');
 try {
-    mkdirSync(distDir);
+  mkdirSync(distDir);
 } catch {
-    // Ignore
+  // Ignore
 }
 try {
-    mkdirSync(tmpDir);
+  mkdirSync(tmpDir);
 } catch {
-    // Ignore
+  // Ignore
 }
 
 writeFileSync(resolve(tmpDir, 'respec_base.html'), html);
