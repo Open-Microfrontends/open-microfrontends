@@ -17,7 +17,7 @@
     "fix:format": "prettier --write scripts",
     "fix:lint": "eslint --fix",
     "fix": "npm run fix:format && npm run fix:lint",
-    "build": "node scripts/createReSpecBaseHtml.js && respec --no-sandbox --src tmp/respec_base.html --out dist/OpenMicrofrontends_Specification.html"
+    "build": "node scripts/createReSpecBaseHtml.js && respec --no-sandbox --src tmp/respec_base.html --out dist/OMS.html"
   },
   "devDependencies": {
     "respec": "^35.5.0"

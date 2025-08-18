@@ -20,12 +20,12 @@ const html = `
         shortName: "OMS",
         historyURI: null,
         latestVersion: null,
-        thisVersion: "https://spec.open-microfrontends.org/draft01.html",
-        canonicalURI: "https://spec.open-microfrontends.org/draft01.html",
+        thisVersion: "https://www.open-microfrontends.org/spec/${SPEC_FILE}",
+        canonicalURI: "https://www.open-microfrontends.org/spec/${SPEC_FILE}",
         editors: [{ 
             name: "Daniel Schwarz", url: "https://github.com/DanielMathis" 
         }, { 
-            name: "Jürgen Kofler", url: "https://github.com/nonblocking" , company: "nonblocking.at gmbh"
+            name: "Jürgen Kofler", url: "https://github.com/nonblocking", company: "nonblocking.at gmbh"
         }, { 
             name: "Vladimir Nisevic", url: "https://github.com/niv0" 
         }],
