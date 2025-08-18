@@ -18,6 +18,5 @@ export type OpenMicrofrontendsServerContext<CONFIG> = {
 };
 
 export type OpenMicrofrontendsRendererFunction = <CONFIG>(
-  hostEl: HTMLElement,
   context: OpenMicrofrontendsServerContext<CONFIG>
 ) => Promise<OpenMicrofrontendsSSRResult>;
