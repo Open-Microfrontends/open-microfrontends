@@ -2,8 +2,7 @@ import { resolve } from 'path';
 import { readFileSync, writeFileSync, mkdirSync } from 'fs';
 
 const SPEC_FILE = 'draft01.md';
-const SPEC_VERSION = 'Draft 01';
-const SPEC_STATUS = 'unofficial';
+const SPEC_VERSION = 'Draft 1';
 
 const spec = readFileSync(resolve(import.meta.dirname, '..', SPEC_FILE), 'utf-8');
 
@@ -17,13 +16,27 @@ const html = `
 ></script>
 <script>
     var respecConfig = {
-        specStatus: "${SPEC_STATUS}",
+        specStatus: "base",
         shortName: "OMS",
-        editors: [{ name: "OpenMicrofrontends Contributers", url: "https://github.com/Open-Microfrontends/Open-Microfrontends" }],
+        historyURI: null,
+        latestVersion: null,
+        thisVersion: "https://spec.open-microfrontends.org/draft01.html",
+        canonicalURI: "https://spec.open-microfrontends.org/draft01.html",
+        editors: [{ 
+            name: "Daniel Schwarz", url: "https://github.com/DanielMathis" 
+        }, { 
+            name: "Jürgen Kofler", url: "https://github.com/nonblocking" , company: "nonblocking.at gmbh"
+        }, { 
+            name: "Vladimir Nisevic", url: "https://github.com/niv0" 
+        }],
         format: "markdown"
     }
 </script>
 <body>
+
+<p class="copyright">
+    &copy; OpenMicrofrontends Contributors.
+</p>
 
 <section id="abstract">
 TODO
