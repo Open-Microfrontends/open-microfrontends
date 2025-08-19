@@ -232,9 +232,6 @@
         "description": {
           "type": "string"
         },
-        "security": {
-          "$ref": "#/$defs/Security"
-        },
         "assets": {
           "$ref": "#/$defs/Assets"
         },

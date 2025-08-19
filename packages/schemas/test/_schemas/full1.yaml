@@ -31,8 +31,6 @@ microfrontends:
     frontendPermissions:
       - perm1
       - perm2
-    security:
-      - BasicAuth: []
     assets:
       basePath: /
       initial:
