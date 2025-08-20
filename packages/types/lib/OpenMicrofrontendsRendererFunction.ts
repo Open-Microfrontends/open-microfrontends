@@ -13,6 +13,7 @@ export type OpenMicrofrontendsClientContext<CONFIG> = {
   readonly user?: {
     readonly username: string;
     readonly displayName: string;
+    readonly [otherProp: string]: unknown;
   };
   // MUST be provided by the Host Application if *frontendPermissions* are defined in the Microfrontend Description.
   readonly permissions?: Record<string, boolean>;
