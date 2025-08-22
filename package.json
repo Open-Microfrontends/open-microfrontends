@@ -13,10 +13,10 @@
     "packages/*"
   ],
   "scripts": {
-    "validate": "npm run --workspaces --if-present validate",
-    "fix": "npm run --workspaces --if-present fix",
-    "test": "npm run --workspaces --if-present test",
-    "build": "npm run --workspaces --if-present build",
+    "validate": "lerna run validate",
+    "fix": "lerna run  fix",
+    "test": "lerna run  test",
+    "build": "lerna run  build",
     "prepare": "husky"
   },
   "devDependencies": {
@@ -32,6 +32,7 @@
     "prettier": "^3.6.2",
     "ts-jest": "^29.4.0",
     "typescript": "^5.8.3",
-    "husky": "^9.1.7"
+    "husky": "^9.1.7",
+    "lerna": "^8.2.3"
   }
 }

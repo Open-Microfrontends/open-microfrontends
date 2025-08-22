@@ -1,0 +1,27 @@
+export type OpenMicrofrontendsSSRResponse = {
+  readonly html: string;
+  // If this is set, the Host Application MUST inject the script into the HTML head.
+  readonly injectHeadScript?: string;
+};
+
+export type OpenMicrofrontendsServerContext<CONFIG> = {
+  // The unique ID of this Microfrontend instance.
+  // MUST be provided by the caller, because it MAY be used to store prefetched state.
+  readonly id: string;
+  // Two-letter language code. SHOULD be provided by the caller for internationalization.
+  readonly lang?: string;
+  // Some basic user information. SHOULD be provided by the caller (if there is any user context).
+  readonly user?: {
+    readonly username: string;
+    readonly displayName: string;
+    readonly [otherProp: string]: unknown;
+  };
+  // MUST be provided by the caller if *frontendPermissions* are defined in the Microfrontend Description.
+  readonly permissions?: Record<string, boolean>;
+  // The Microfrontend config. MAY be provided (partially) by the caller, otherwise the default config is used.
+  readonly config?: Partial<CONFIG>;
+};
+
+export type OpenMicrofrontendsRendererFunction = <CONFIG = object>(
+  requestBody: OpenMicrofrontendsServerContext<CONFIG>
+) => Promise<OpenMicrofrontendsSSRResponse>;
