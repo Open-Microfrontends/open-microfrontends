@@ -6,7 +6,7 @@ info:
   version: 1.0.0
   contact:
     author: OpenMicrofrontends
-    email: open.microfrontends@test.com
+    email: test@test.com
     organization: OpenMicrofrontends
 servers:
   - url: http://my-test-server.com
@@ -72,7 +72,7 @@ microfrontends:
           required:
             - ping
     annotations:
-      MY_COCKPIT_CAPABILITIES_META:
+      MY_COCKPIT_CAPABILITIES:
         businessEntity: Customer
         contentType: overview
       MASHROOM_FRONTEND_PERMISSIONS_MAPPING:

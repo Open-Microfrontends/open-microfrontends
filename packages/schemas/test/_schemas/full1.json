@@ -7,7 +7,7 @@
     "version": "1.0.0",
     "contact": {
       "author": "OpenMicrofrontends",
-      "email": "open.microfrontends@test.com",
+      "email": "test@test.com",
       "organization": "OpenMicrofrontends"
     }
   },
@@ -92,7 +92,7 @@
         }
       },
       "annotations": {
-        "MY_COCKPIT_CAPABILITIES_META": {
+        "MY_COCKPIT_CAPABILITIES": {
           "businessEntity": "Customer",
           "contentType": "overview"
         },

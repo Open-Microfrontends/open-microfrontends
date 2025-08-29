@@ -75,7 +75,9 @@
         "organization": {
           "type": "string"
         }
-      }
+      },
+      "required": ["author", "organization"],
+      "additionalProperties": false
     },
     "Info": {
       "type": "object",
@@ -93,6 +95,7 @@
           "$ref": "#/$defs/ContactInfo"
         }
       },
+      "required": ["title", "version"],
       "additionalProperties": false
     },
     "Assets": {
@@ -561,6 +564,10 @@
     "$schema": {
       "type": "string"
     },
+    "openMicrofrontends": {
+      "type": "string",
+      "pattern": "^1\\.0\\.\\d+(-.+)?$"
+    },
     "info": {
       "$ref": "#/$defs/Info"
     },
@@ -571,10 +578,6 @@
       "additionalProperties": {
         "$ref": "#/$defs/_EXTERNAL/_OPEN_API/security-scheme-or-reference"
       }
-    },
-    "openMicrofrontends": {
-      "type": "string",
-      "pattern": "^1\\.0\\.\\d+(-.+)?$"
     },
     "servers": {
       "type": "array",

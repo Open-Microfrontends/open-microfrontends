@@ -75,7 +75,9 @@
         "organization": {
           "type": "string"
         }
-      }
+      },
+      "required": ["author", "organization"],
+      "additionalProperties": false
     },
     "Info": {
       "type": "object",
@@ -93,6 +95,7 @@
           "$ref": "#/$defs/ContactInfo"
         }
       },
+      "required": ["title", "version"],
       "additionalProperties": false
     },
     "Assets": {
@@ -273,15 +276,15 @@
     "$schema": {
       "type": "string"
     },
+    "openMicrofrontends": {
+      "type": "string",
+      "pattern": "^1\\.0\\.\\d+(-.+)?$"
+    },
     "info": {
       "$ref": "#/$defs/Info"
     },
     "securitySchemes": {
       "TODO": "Copy the OpenAPI 'components.securitySchemes' schema into this object"
-    },
-    "openMicrofrontends": {
-      "type": "string",
-      "pattern": "^1\\.0\\.\\d+(-.+)?$"
     },
     "servers": {
       "type": "array",
