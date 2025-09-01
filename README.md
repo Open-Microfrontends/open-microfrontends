@@ -15,6 +15,18 @@ The specification includes:
  * API proxies that are required to access (protected) backends 
  * Role-based access control hints
 
+## Overview of components which are typically involved 
+
+![Overview Diagram](./assets/overview.svg)
+
+**Legend:**
+- **Microfrontend:** A Microfrontend is a JavaScript frontend bundled into JS and CSS files.
+- **Microfrontend Server:** A Microfrontend Server serves the Microfrontend assets according to the OpenMicrofrontend Description. Additionally, it should expose the OpenMicrofrontend Description itself, so Host Backend can dynamically register Microfrontends and react to changes. 
+- **Host Backend:** The backend part of the Host Application, which can be used to provide security, proxying of Backend APIs and Server -Side Rendering (SSR).
+- **Host Frontend:** The frontend part of the Host Application, which is used to start Microfrontends and provide means to interact with them.
+- **Backend API:** The API a Microfrontend uses to fetch data or perform actions. This can be a REST API, GraphQL, or any other type of API that the Microfrontend needs to function correctly.
+
+
 ## Specifications
 
  * [Draft 1](./spec/draft01.md)
