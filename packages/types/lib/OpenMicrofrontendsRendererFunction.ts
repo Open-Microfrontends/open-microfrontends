@@ -19,8 +19,8 @@ export type OpenMicrofrontendsClientContext<CONFIG> = {
   readonly permissions?: Record<string, boolean>;
   // MUST be provided by the Host Application if *apiProxies* are defined in the Microfrontend Description.
   readonly apiProxyPaths?: Record<string, string>;
-  // The Microfrontend config. MAY be provided (partially) by the Host Application, otherwise the default config is used.
-  readonly config?: Partial<CONFIG>;
+  // The Microfrontend config. MUST be provided by the Host Application. The Host Application MAY use the default config.
+  readonly config: CONFIG;
   // A message bus for communication between Microfrontends.
   // MUST be provided by the Host Application if *messages* are defined in the Microfrontend Description.
   readonly messageBus?: {

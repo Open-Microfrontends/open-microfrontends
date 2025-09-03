@@ -18,8 +18,8 @@ export type OpenMicrofrontendsServerContext<CONFIG> = {
   };
   // MUST be provided by the caller if *frontendPermissions* are defined in the Microfrontend Description.
   readonly permissions?: Record<string, boolean>;
-  // The Microfrontend config. MAY be provided (partially) by the caller, otherwise the default config is used.
-  readonly config?: Partial<CONFIG>;
+  // The Microfrontend config. MUST be provided by the Host Application. The Host Application MAY use the default config.
+  readonly config: CONFIG;
 };
 
 export type OpenMicrofrontendsRendererFunction = <CONFIG = object>(
