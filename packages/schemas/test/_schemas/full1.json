@@ -39,8 +39,17 @@
         "en": "My First Microfrontend",
         "de": "Mein erstes Microfrontend"
       },
-      "description": "test",
-      "frontendPermissions": ["perm1", "perm2"],
+      "description": "An example microfrontend that shows all the features of the OpenMicrofrontends schema",
+      "frontendPermissions": [
+        {
+          "name": "showDetails",
+          "description": "The authenticated user is permitted to see details"
+        },
+        {
+          "name": "deletePermitted",
+          "description": "The authenticated user is permitted to delete items"
+        }
+      ],
       "assets": {
         "basePath": "/",
         "initial": {

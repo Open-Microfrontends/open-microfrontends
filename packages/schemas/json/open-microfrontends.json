@@ -42,13 +42,6 @@
       "type": "string",
       "pattern": "^/[a-zA-Z0-9-_/]*$"
     },
-    "Roles": {
-      "type": "array",
-      "items": {
-        "type": "string",
-        "pattern": "\\w+"
-      }
-    },
     "Server": {
       "type": "object",
       "properties": {
@@ -148,6 +141,21 @@
       "required": ["initialHtmlPath"],
       "additionalProperties": false
     },
+    "FrontendPermission": {
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string",
+          "description": "The name of the permission"
+        },
+        "description": {
+          "type": "string",
+          "description": "The description what exactly the permission controls"
+        }
+      },
+      "required": ["name"],
+      "additionalProperties": false
+    },
     "Security": {
       "$comment": "This schema has been copied over from the OpenAPI schema https://spec.openapis.org/oas/3.1/schema/2025-03-19 and has been modified for our schema",
       "type": "array",
@@ -245,7 +253,7 @@
           "description": "Defines permissions used within this Microfrontend for fine grained security",
           "type": "array",
           "items": {
-            "type": "string"
+            "$ref": "#/$defs/FrontendPermission"
           }
         },
         "rendererFunctionName": {

@@ -27,10 +27,12 @@ microfrontends:
     title:
       en: My First Microfrontend
       de: Mein erstes Microfrontend
-    description: test
+    description: An example microfrontend that shows all the features of the OpenMicrofrontends schema
     frontendPermissions:
-      - perm1
-      - perm2
+      - name: showDetails
+        description: The authenticated user is permitted to see details
+      - name: deletePermitted
+        description: The authenticated user is permitted to delete items
     assets:
       basePath: /
       initial:
