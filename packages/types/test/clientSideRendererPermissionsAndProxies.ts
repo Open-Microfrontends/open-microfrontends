@@ -47,6 +47,12 @@ renderer(hostEl, {
     apiProxyPaths: {
         api1: 'http://localhost:3000',
         api2: 'http://localhost:3001',
+    },
+    hostContext: {
+        hostApplicationName: 'CRM Cockpit',
+        services: {
+            getSharedState: async () => { return {}; },
+        }
     }
 });
 

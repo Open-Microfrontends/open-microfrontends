@@ -2,13 +2,13 @@ type UndefinedToOptional<T> = {
   [K in keyof T as T[K] extends undefined ? never : K]: T[K];
 } & Partial<T>;
 
-type OpenMicrofrontendLifecycleHooks = {
+export type OpenMicrofrontendLifecycleHooks = {
   // MUST be called by the Host Application when the Microfrontend is going to be removed.
   readonly onRemove?: () => void | Promise<void>;
 };
 
-type OpenMicrofrontendsClientContext<
-  CONFIG extends object,
+export type OpenMicrofrontendsClientContext<
+  CONFIG extends Record<string, any>,
   PERMISSIONS extends Record<string, boolean> | undefined,
   API_PROXY_PATHS extends Record<string, string> | undefined,
   MESSAGES extends Record<string, object> | undefined
@@ -39,10 +39,15 @@ type OpenMicrofrontendsClientContext<
         subscribe<T extends keyof MESSAGES>(topic: T, cb: (data: MESSAGES[T]) => void): void;
         unsubscribe<T extends keyof MESSAGES>(topic: T, cb: (data: MESSAGES[T]) => void): void;
       };
+  // Some Host Application context. May be provided by the Host Application.
+  readonly hostContext?: {
+    readonly hostApplicationName: string;
+    readonly [propName: string]: any;
+  };
 };
 
 export type OpenMicrofrontendsRendererFunction<
-  CONFIG extends object,
+  CONFIG extends Record<string, any>,
   PERMISSIONS extends Record<string, boolean> | undefined = undefined,
   API_PROXY_PATHS extends Record<string, string> | undefined = undefined,
   MESSAGES extends Record<string, object> | undefined = undefined

@@ -61,5 +61,11 @@ renderer(hostEl, {
     // @ts-expect-error
     messageBus: {
         publish(topic: string, data: any) {},
+    },
+    hostContext: {
+        hostApplicationName: 'CRM Cockpit',
+        services: {
+            getSharedState: async () => { return {}; },
+        }
     }
 });
