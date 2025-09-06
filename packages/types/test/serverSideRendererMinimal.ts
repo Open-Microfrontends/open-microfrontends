@@ -1,10 +1,10 @@
-import type {OpenMicrofrontendsRendererFunction} from '../lib/OpenMicrofrontendsServerSideRendererFunction';
+import type {OpenMicrofrontendsServerSideRendererFunction} from '../lib/OpenMicrofrontendsServerSideRendererFunction';
 
 type Config = {
     name: string;
 }
 
-const renderer: OpenMicrofrontendsRendererFunction<Config> = async (context) => {
+const renderer: OpenMicrofrontendsServerSideRendererFunction<Config> = async (context) => {
     const name = context.config.name;
     // @ts-expect-error
     const name2 = context.config.name2;

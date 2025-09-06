@@ -34,7 +34,7 @@ export type OpenMicrofrontendsServerContext<
   };
 };
 
-export type OpenMicrofrontendsRendererFunction<
+export type OpenMicrofrontendsServerSideRendererFunction<
   CONFIG extends Record<string, any>,
   PERMISSIONS extends Record<string, boolean> | undefined = undefined
 > = (
