@@ -9,6 +9,11 @@
     "url": "git+https://github.com/Open-Microfrontends/open-microfrontends.git"
   },
   "type": "module",
+  "exports": {
+    "./OpenMicrofrontendDescription": "./lib/OpenMicrofrontendDescription.d.ts",
+    "./OpenMicrofrontendsRendererFunction": "./lib/OpenMicrofrontendsRendererFunction.d.ts",
+    "./OpenMicrofrontendsServerSideRendererFunction": "./lib/OpenMicrofrontendsServerSideRendererFunction.d.ts"
+  },
   "files": [
     "lib"
   ],

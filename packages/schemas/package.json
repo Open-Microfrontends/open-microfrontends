@@ -9,6 +9,9 @@
     "url": "git+https://github.com/Open-Microfrontends/open-microfrontends.git"
   },
   "type": "module",
+  "exports": {
+    "./open-microfrontends.json": "./dist/open-microfrontends.json"
+  },
   "files": [
     "dist"
   ],
