@@ -18,14 +18,6 @@
     }
   ],
   "securitySchemes": {
-    "BasicAuth": {
-      "type": "http",
-      "scheme": "basic"
-    },
-    "BearerAuth": {
-      "type": "http",
-      "scheme": "bearer"
-    },
     "ApiKeyAuth": {
       "type": "apiKey",
       "in": "header",
@@ -52,11 +44,19 @@
       ],
       "assets": {
         "basePath": "/",
-        "initial": {
-          "js": ["app.js"],
-          "css": ["app.css"]
+        "buildManifest": "build.yaml",
+        "js": {
+          "initial": ["Microfrontend.js"],
+          "moduleSystem": "ESM",
+          "importMap": {
+            "imports": {
+              "react": "https://ga.jspm.io/npm:react@19.1.1/index.js",
+              "react-dom": "https://ga.jspm.io/npm:react-dom@19.1.1/index.js",
+              "react-dom/client": "https://ga.jspm.io/npm:react-dom@19.1.1/client.js"
+            }
+          }
         },
-        "buildManifest": "package.json"
+        "css": ["styles.css"]
       },
       "ssr": {
         "initialHtmlPath": "/ssr"

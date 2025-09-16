@@ -22,21 +22,25 @@
       "type": "string",
       "pattern": "^(\\$|http://|https://).*$"
     },
+    "HttpUrlOrRelativePath": {
+      "type": "string",
+      "pattern": "^(\\$|http://|https://|/[a-zA-Z]).*$"
+    },
     "HttpOrWebSocketUrlOrRelativePath": {
       "type": "string",
       "pattern": "^(\\$|http://|https://|ws://|wss://|/[a-zA-Z]).*$"
     },
     "RelativeJsPath": {
       "type": "string",
-      "pattern": "^[a-z].*\\.(mjs|js)$"
+      "pattern": "^[a-zA-Z].*\\.(mjs|js)$"
     },
     "RelativeCssPath": {
       "type": "string",
-      "pattern": "^[a-z].*\\.css$"
+      "pattern": "^[a-zA-Z].*\\.css$"
     },
     "RelativeJsonOrYamlPath": {
       "type": "string",
-      "pattern": "^[a-z].*\\.(json|yaml)$"
+      "pattern": "^[a-zA-Z].*\\.(json|yaml)$"
     },
     "RelativeWebPath": {
       "type": "string",
@@ -98,26 +102,9 @@
           "$ref": "#/$defs/RelativeWebPath",
           "description": "The base path for assets (Default: /)"
         },
-        "initial": {
-          "$ref": "#/$defs/InitialAssets",
-          "description": "The initial Microfrontend assets"
-        },
-        "buildManifest": {
-          "$ref": "#/$defs/RelativeJsonOrYamlPath",
-          "description": "Path to a build manifest containing a 'version' or 'timestamp' property that can be used by the Application Host for cache busting"
-        }
-      },
-      "required": ["initial"]
-    },
-    "InitialAssets": {
-      "type": "object",
-      "properties": {
         "js": {
-          "type": "array",
-          "items": {
-            "$ref": "#/$defs/RelativeJsPath"
-          },
-          "description": "A list of JS assets"
+          "$ref": "#/$defs/JavaScriptAssets",
+          "description": "The initial Microfrontend assets"
         },
         "css": {
           "type": "array",
@@ -125,10 +112,47 @@
             "$ref": "#/$defs/RelativeCssPath"
           },
           "description": "A list of CSS assets"
+        },
+        "buildManifest": {
+          "$ref": "#/$defs/RelativeJsonOrYamlPath",
+          "description": "Path to a build manifest containing a 'version' or 'timestamp' property that can be used by the Application Host for cache busting"
         }
       },
-      "required": ["js"],
+      "required": ["js"]
+    },
+    "JavaScriptAssets": {
+      "type": "object",
+      "properties": {
+        "initial": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/RelativeJsPath"
+          },
+          "description": "A list of JS files"
+        },
+        "moduleSystem": {
+          "type": "string",
+          "enum": ["ESM", "SystemJS", "none"]
+        },
+        "importMap": {
+          "$ref": "#/$defs/ImportMap"
+        }
+      },
+      "required": ["initial"],
       "additionalProperties": false
+    },
+    "ImportMap": {
+      "type": "object",
+      "properties": {
+        "imports": {
+          "type": "object",
+          "additionalProperties": {
+            "$ref": "#/$defs/HttpUrlOrRelativePath"
+          }
+        }
+      },
+      "additionalProperties": false,
+      "required": ["imports"]
     },
     "SSR": {
       "type": "object",
