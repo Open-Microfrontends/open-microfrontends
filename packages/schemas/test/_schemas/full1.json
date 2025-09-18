@@ -104,14 +104,6 @@
         "MY_COCKPIT_CAPABILITIES": {
           "businessEntity": "Customer",
           "contentType": "overview"
-        },
-        "MASHROOM_FRONTEND_PERMISSIONS_MAPPING": {
-          "perm1": ["role1"],
-          "perm2": ["role2", "Administrator"]
-        },
-        "MASHROOM_VIEW_ROLES": ["role1"],
-        "MASHROOM_PROXY_ACCESS_ROLES": {
-          "proxy1": ["role1"]
         }
       }
     }
