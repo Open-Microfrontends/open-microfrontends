@@ -1,9 +1,9 @@
-'$schema': '../../json/open-microfrontends.json'
+$schema: '../../json/open-microfrontends.json'
 openMicrofrontends: 1.0.0
 microfrontends:
   - name: My First Microfrontend
     assets:
-      initial:
-        js:
-          - app.js
+      js:
+        initial:
+          - Microfrontend.js
     rendererFunctionName: startMyFirstMicrofrontend

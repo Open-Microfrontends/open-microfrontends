@@ -5,8 +5,8 @@
     {
       "name": "My First Microfrontend",
       "assets": {
-        "initial": {
-          "js": ["app.js"]
+        "js": {
+          "initial": ["Microfrontend.js"]
         }
       },
       "rendererFunctionName": "startMyFirstMicrofrontend"

@@ -16,6 +16,7 @@ export type I18NString =
       [k: string]: string;
     };
 export type RelativeJsPath = string;
+export type HttpUrlOrRelativePath = string;
 export type RelativeCssPath = string;
 export type HttpOrWebSocketUrlOrRelativePath = string;
 export type Security = SecurityRequirement[];
@@ -484,7 +485,11 @@ export interface Assets {
    * The base path for assets (Default: /)
    */
   basePath?: string;
-  initial: InitialAssets;
+  js: JavaScriptAssets;
+  /**
+   * A list of CSS assets
+   */
+  css?: RelativeCssPath[];
   /**
    * Path to a build manifest containing a 'version' or 'timestamp' property that can be used by the Application Host for cache busting
    */
@@ -494,15 +499,18 @@ export interface Assets {
 /**
  * The initial Microfrontend assets
  */
-export interface InitialAssets {
+export interface JavaScriptAssets {
   /**
-   * A list of JS assets
+   * A list of JS files
    */
-  js: RelativeJsPath[];
-  /**
-   * A list of CSS assets
-   */
-  css?: RelativeCssPath[];
+  initial: RelativeJsPath[];
+  moduleSystem?: 'ESM' | 'SystemJS';
+  importMap?: ImportMap;
+}
+export interface ImportMap {
+  imports: {
+    [k: string]: HttpUrlOrRelativePath;
+  };
 }
 export interface SSR {
   /**

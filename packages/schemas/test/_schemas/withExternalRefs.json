@@ -17,10 +17,10 @@
       "description": "test",
       "assets": {
         "basePath": "/",
-        "initial": {
-          "js": ["app.js"],
-          "css": ["app.css"]
-        }
+        "js": {
+          "initial": ["app.js"]
+        },
+        "css": ["app.css"]
       },
       "rendererFunctionName": "startMyFirstMicrofrontend",
       "apiProxies": {
