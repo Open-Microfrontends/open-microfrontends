@@ -2,10 +2,13 @@ type UndefinedToOptional<T> = {
   [K in keyof T as T[K] extends undefined ? never : K]: T[K];
 } & Partial<T>;
 
-type MessageBus<MESSAGES extends Record<string, object>> = {
-  publish<T extends keyof MESSAGES>(topic: T, data: MESSAGES[T]): void;
-  subscribe<T extends keyof MESSAGES>(topic: T, cb: (data: MESSAGES[T]) => void): void;
-  unsubscribe<T extends keyof MESSAGES>(topic: T, cb: (data: MESSAGES[T]) => void): void;
+type MessageBus<
+  MESSAGES_PUBLISH extends Record<string, object> = {},
+  MESSAGES_SUBSCRIBE extends Record<string, object> = {}
+> = {
+  publish<T extends keyof MESSAGES_PUBLISH>(topic: T, data: MESSAGES_PUBLISH[T]): void;
+  subscribe<T extends keyof MESSAGES_SUBSCRIBE>(topic: T, cb: (data: MESSAGES_SUBSCRIBE[T]) => void): void;
+  unsubscribe<T extends keyof MESSAGES_SUBSCRIBE>(topic: T, cb: (data: MESSAGES_SUBSCRIBE[T]) => void): void;
 };
 
 export type OpenMicrofrontendLifecycleHooks = {
@@ -21,8 +24,9 @@ export type OpenMicrofrontendsClientContext<
   CONFIG extends Record<string, any>,
   PERMISSIONS extends Record<string, boolean> | undefined,
   API_PROXY_PATHS extends Record<string, string> | undefined,
-  MESSAGES extends Record<string, object> | undefined
-> = {
+  MESSAGES_PUBLISH extends Record<string, object> | undefined,
+  MESSAGES_SUBSCRIBE extends Record<string, object> | undefined
+> = UndefinedToOptional<{
   /**
    * The unique ID of this Microfrontend instance.
    * MUST be provided by the Host Application, because it MAY be used to store prefetched state.
@@ -61,11 +65,12 @@ export type OpenMicrofrontendsClientContext<
    * A message bus for communication between Microfrontends.
    * MUST be provided by the Host Application if *messages* are defined in the Microfrontend Description.
    */
-  readonly messageBus: MESSAGES extends undefined
-    ? undefined
-    : MESSAGES extends Record<string, object>
-      ? MessageBus<MESSAGES>
-      : never;
+  readonly messageBus: MESSAGES_PUBLISH extends undefined
+    ? MESSAGES_SUBSCRIBE extends undefined
+      ? undefined
+      : MessageBus<MESSAGES_PUBLISH, MESSAGES_SUBSCRIBE>
+    : MessageBus<MESSAGES_PUBLISH, MESSAGES_SUBSCRIBE>;
+
   /**
    * The Microfrontend was rendered server-side and the host element already contains the initial HTML.
    * MUST be provided by the Host Application if the Microfrontend was rendered server-side.
@@ -79,14 +84,15 @@ export type OpenMicrofrontendsClientContext<
     readonly hostApplicationName: string;
     readonly [propName: string]: any;
   };
-};
+}>;
 
 export type OpenMicrofrontendsRendererFunction<
   CONFIG extends Record<string, any>,
   PERMISSIONS extends Record<string, boolean> | undefined = undefined,
   API_PROXY_PATHS extends Record<string, string> | undefined = undefined,
-  MESSAGES extends Record<string, object> | undefined = undefined
+  MESSAGES_PUBLISH extends Record<string, object> | undefined = undefined,
+  MESSAGES_SUBSCIBE extends Record<string, object> | undefined = undefined
 > = (
   hostEl: HTMLElement,
-  context: UndefinedToOptional<OpenMicrofrontendsClientContext<CONFIG, PERMISSIONS, API_PROXY_PATHS, MESSAGES>>
+  context: OpenMicrofrontendsClientContext<CONFIG, PERMISSIONS, API_PROXY_PATHS, MESSAGES_PUBLISH, MESSAGES_SUBSCIBE>
 ) => Promise<OpenMicrofrontendLifecycleHooks>;

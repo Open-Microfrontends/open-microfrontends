@@ -4,7 +4,7 @@ type Config = {
     name: string;
 }
 
-type Messages = {
+type MessagesPublish = {
     ping: {
         ping: boolean,
     },
@@ -13,17 +13,23 @@ type Messages = {
     }
 }
 
-const renderer: OpenMicrofrontendsRendererFunction<Config, undefined, undefined, Messages> = async (hostEl, context) => {
+type MessagesSubscribe = {
+    newCustomerSelected: {
+        customerId: string,
+    }
+}
+
+const renderer: OpenMicrofrontendsRendererFunction<Config, undefined, undefined, MessagesPublish, MessagesSubscribe> = async (hostEl, context) => {
     const name = context.config.name;
 
     context.messageBus.publish('ping', {
         ping: true,
     });
 
-    context.messageBus.subscribe('ping', (message) => {
-        console.info(message.ping);
+    context.messageBus.subscribe('newCustomerSelected', (message) => {
+        console.info(message.customerId);
         // @ts-expect-error
-        console.info(message.pong);
+        console.info(message.customerId2);
     });
 
     context.messageBus.publish('newCustomerSelected', {

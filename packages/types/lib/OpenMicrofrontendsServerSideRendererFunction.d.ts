@@ -18,7 +18,7 @@ export type OpenMicrofrontendsSSRResponse = {
 export type OpenMicrofrontendsServerContext<
   CONFIG extends Record<string, any>,
   PERMISSIONS extends Record<string, boolean> | undefined
-> = {
+> = UndefinedToOptional<{
   /**
    * The unique ID of this Microfrontend instance.
    * MUST be provided by the Host Application, because it MAY be used to store prefetched state.
@@ -56,11 +56,9 @@ export type OpenMicrofrontendsServerContext<
     readonly hostApplicationName: string;
     readonly [propName: string]: any;
   };
-};
+}>;
 
 export type OpenMicrofrontendsServerSideRendererFunction<
   CONFIG extends Record<string, any>,
   PERMISSIONS extends Record<string, boolean> | undefined = undefined
-> = (
-  requestBody: UndefinedToOptional<OpenMicrofrontendsServerContext<CONFIG, PERMISSIONS>>
-) => Promise<OpenMicrofrontendsSSRResponse>;
+> = (requestBody: OpenMicrofrontendsServerContext<CONFIG, PERMISSIONS>) => Promise<OpenMicrofrontendsSSRResponse>;
