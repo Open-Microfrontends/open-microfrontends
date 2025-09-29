@@ -3,8 +3,8 @@ type UndefinedToOptional<T> = {
 } & Partial<T>;
 
 type MessageBus<
-  MESSAGES_PUBLISH extends Record<string, object> = {},
-  MESSAGES_SUBSCRIBE extends Record<string, object> = {}
+  MESSAGES_PUBLISH extends Record<string, object> | undefined,
+  MESSAGES_SUBSCRIBE extends Record<string, object> | undefined
 > = {
   publish<T extends keyof MESSAGES_PUBLISH>(topic: T, data: MESSAGES_PUBLISH[T]): void;
   subscribe<T extends keyof MESSAGES_SUBSCRIBE>(topic: T, cb: (data: MESSAGES_SUBSCRIBE[T]) => void): void;
