@@ -6,7 +6,7 @@ The core JSON-Schema for the [OpenMicrofrontends](https://www.open-microfrontend
 It can be used to validate OpenMicrofrontend Description files:
 
 ```yaml
-'$schema': './node_modules/@open-microfrontends/schemas/open-microfrontends.json'
+$schema: "./node_modules/@open-microfrontends/schemas/open-microfrontends.json"
 openMicrofrontends: 1.0.0
 microfrontends:
   - name: My First Microfrontend

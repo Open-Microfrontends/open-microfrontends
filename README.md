@@ -155,9 +155,9 @@ Any contribution is highly welcome!
 
 You can contribute by
 
- * Requesting new features
- * Creating issues 
- * Discussing ideas
+ * [Requesting](https://github.com/Open-Microfrontends/open-microfrontends/issues) new features
+ * [Creating](https://github.com/Open-Microfrontends/open-microfrontends/issues) issues 
+ * [Discussing](https://github.com/Open-Microfrontends/open-microfrontends/discussions) ideas
  * Submitting pull requests
  * Spreading the word ;-)
 

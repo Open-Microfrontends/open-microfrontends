@@ -15,6 +15,7 @@ const microfrontend: Microfrontend = {
   // ...
 };
 ``` 
+
 ```typescript
 import type { OpenMicrofrontendsRendererFunction } from '@open-microfrontends/types/OpenMicrofrontendsRendererFunction';
 
