@@ -140,16 +140,18 @@ messages.publish('ping', { ping: true });
 ## Related Projects
 
 None yet.
+
 If you want to be listed here, create a pull request.
 
 ## Servers supporting OpenMicrofrontends
 
 None yet.
+
 If you want to be listed here, create a pull request.
 
 ## Contributing
 
-Any contribution is highly appreciated!
+Any contribution is highly welcome!
 
 You can contribute by
 
