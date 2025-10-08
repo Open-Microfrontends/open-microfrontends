@@ -15,9 +15,13 @@ export type I18NString =
       [k: string]: string;
     };
 export type RelativeJsPath = string;
-export type HttpUrlOrRelativePath = string;
 export type RelativeCssPath = string;
-export type HttpOrWebSocketUrlOrRelativePath = string;
+/**
+ * This interface was referenced by `APIProxy`'s JSON-Schema definition
+ * via the `patternProperty` "^[a-zA-Z_][a-zA-Z0-9_]+$".
+ */
+export type APIProxyConfig = APIProxyConfigBFF | APIProxyConfigExternal;
+export type RelativeWebPath = string;
 export type Security = SecurityRequirement[];
 export type CoreAndValidationSpecificationsMetaSchema = CoreVocabularyMetaSchema &
   ApplicatorVocabularyMetaSchema &
@@ -508,7 +512,7 @@ export interface JavaScriptAssets {
 }
 export interface ImportMap {
   imports: {
-    [k: string]: HttpUrlOrRelativePath;
+    [k: string]: HttpUrl;
   };
 }
 export interface SSR {
@@ -531,19 +535,25 @@ export interface FrontendPermission {
  * Defines private API endpoints the Host Application needs to provide relative paths for
  */
 export interface APIProxy {
-  /**
-   * This interface was referenced by `APIProxy`'s JSON-Schema definition
-   * via the `patternProperty` "^[a-zA-Z_][a-zA-Z0-9_]+$".
-   */
-  [k: string]: HttpOrWebSocketUrlOrRelativePath | APIProxyConfig;
+  [k: string]: APIProxyConfig;
 }
-export interface APIProxyConfig {
-  url: HttpOrWebSocketUrlOrRelativePath;
+export interface APIProxyConfigBFF {
+  description?: string;
+  bffPath: RelativeWebPath;
   security?: Security;
-  [k: string]: any;
 }
 export interface SecurityRequirement {
   [k: string]: string[];
+}
+export interface APIProxyConfigExternal {
+  description?: string;
+  targets?: APIProxyConfigExternalTarget[];
+  security?: Security;
+}
+export interface APIProxyConfigExternalTarget {
+  description?: string;
+  url: HttpUrl;
+  security?: Security;
 }
 export interface Config {
   schema: CoreAndValidationSpecificationsMetaSchema;

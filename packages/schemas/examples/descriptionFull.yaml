@@ -1,4 +1,4 @@
-$schema: '../../json/open-microfrontends.json'
+$schema: "../dist/open-microfrontends.json"
 openMicrofrontends: 1.0.0
 info:
   title: OpenMicrofrontends Example
@@ -36,9 +36,8 @@ microfrontends:
         moduleSystem: ESM
         importMap:
           imports:
-            react: https://ga.jspm.io/npm:react@19.1.1/index.js
-            react-dom: https://ga.jspm.io/npm:react-dom@19.1.1/index.js
-            react-dom/client: https://ga.jspm.io/npm:react-dom@19.1.1/client.js
+            externalModule1: https://ga.jspm.io/npm:externalModule1@1.2.2/index.js
+            externalModule2: https://ga.jspm.io/npm:externalModule2@5.1.8/index.js
       css:
         - styles.css
     ssr:
@@ -46,10 +45,17 @@ microfrontends:
     rendererFunctionName: startMyFirstMicrofrontend
     apiProxies:
       proxy1:
-        url: https://test.com/foo
+        description: Proxy for the internal BFF API
+        bffPath: /api
         security:
           - ApiKeyAuth: []
-      proxy2: ws://test2.com/bar
+      proxy2:
+        description: A proxy for an external API
+        targets:
+        - url: https://localhost:1234/api
+          description: Local
+        - url: http://my-api.my-namespace:1234/api
+          description: Test environment
     config:
       schema:
         type: object

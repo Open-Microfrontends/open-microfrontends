@@ -1,4 +1,4 @@
-$schema: '../../json/open-microfrontends.json'
+$schema: "../dist/open-microfrontends.json"
 openMicrofrontends: 1.0.0
 microfrontends:
   - name: My First Microfrontend

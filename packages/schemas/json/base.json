@@ -22,14 +22,6 @@
       "type": "string",
       "pattern": "^(\\$|http://|https://).*$"
     },
-    "HttpUrlOrRelativePath": {
-      "type": "string",
-      "pattern": "^(\\$|http://|https://|/[a-zA-Z]).*$"
-    },
-    "HttpOrWebSocketUrlOrRelativePath": {
-      "type": "string",
-      "pattern": "^(\\$|http://|https://|ws://|wss://|/[a-zA-Z]).*$"
-    },
     "RelativeJsPath": {
       "type": "string",
       "pattern": "^[a-zA-Z].*\\.(mjs|js)$"
@@ -147,7 +139,7 @@
         "imports": {
           "type": "object",
           "additionalProperties": {
-            "$ref": "#/$defs/HttpUrlOrRelativePath"
+            "$ref": "#/$defs/HttpUrl"
           }
         }
       },
@@ -183,24 +175,71 @@
     "Security": {
       "TODO": "Copy the OpenAPI 'security' schema into this object"
     },
-    "APIProxyConfig": {
+    "APIProxyConfigBFF": {
       "type": "object",
       "properties": {
+        "description": {
+          "type": "string"
+        },
+        "bffPath": {
+          "$ref": "#/$defs/RelativeWebPath"
+        },
+        "security": {
+          "$ref": "#/$defs/Security"
+        }
+      },
+      "required": ["bffPath"],
+      "additionalProperties": false
+    },
+    "APIProxyConfigExternalTarget": {
+      "type": "object",
+      "properties": {
+        "description": {
+          "type": "string"
+        },
         "url": {
-          "$ref": "#/$defs/HttpOrWebSocketUrlOrRelativePath"
+          "$ref": "#/$defs/HttpUrl"
         },
         "security": {
           "$ref": "#/$defs/Security"
         }
       },
       "required": ["url"],
-      "unevaluatedProperties": false
+      "additionalProperties": false
+    },
+    "APIProxyConfigExternal": {
+      "type": "object",
+      "properties": {
+        "description": {
+          "type": "string"
+        },
+        "targets": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/APIProxyConfigExternalTarget"
+          }
+        },
+        "security": {
+          "$ref": "#/$defs/Security"
+        }
+      },
+      "additionalProperties": false
+    },
+    "APIProxyConfig": {
+      "oneOf": [
+        {
+          "$ref": "#/$defs/APIProxyConfigBFF"
+        },
+        {
+          "$ref": "#/$defs/APIProxyConfigExternal"
+        }
+      ]
     },
     "APIProxy": {
       "type": "object",
       "patternProperties": {
         "^[a-zA-Z_][a-zA-Z0-9_]+$": {
-          "anyOf": [{ "$ref": "#/$defs/HttpOrWebSocketUrlOrRelativePath" }, { "$ref": "#/$defs/APIProxyConfig" }]
+          "$ref": "#/$defs/APIProxyConfig"
         }
       },
       "additionalProperties": false,

@@ -13,7 +13,8 @@
     "./open-microfrontends.json": "./dist/open-microfrontends.json"
   },
   "files": [
-    "dist"
+    "dist",
+    "examples"
   ],
   "scripts": {
     "test": "jest",
@@ -29,7 +30,8 @@
   "devDependencies": {
     "ajv": "^8.17.1",
     "ajv-formats": "^3.0.1",
-    "cpy-cli": "^6.0.0"
+    "cpy-cli": "^6.0.0",
+    "yaml": "^2.8.1"
   },
   "jest": {
     "testRegex": "(\\.(test|spec))\\.ts$",
