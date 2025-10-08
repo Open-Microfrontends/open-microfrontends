@@ -13,7 +13,14 @@ The specification includes:
  * The schema of the *config* that can be provided when started 
  * The schema of messages the *Microfrontend* sends and receives (pub/sub)
  * API proxies that are required to access (protected) backends 
- * Role-based access control hints
+ * Security hints
+
+*OpenMicrofrontends* is not a framework, nor is it owned by any company.
+It is a community effort to provide a way to describe *Microfrontends* and how to integrate them in a standardized way.
+All code we provide is free and open source, and will be forever.
+
+The aim is to decouple *Microfrontends* from their integration and to treat *Microfrontends* exactly like *Microservices*
+with only a different formal description. 
 
 ## Overview of components which are typically involved 
 
@@ -129,3 +136,26 @@ messages.publish('ping', { ping: true });
 
  * [Example Microfrontend Descriptions](./packages/schemas/examples) 
  * [Example Implementations of Microfrontends and Host Applications](https://github.com/Open-Microfrontends/open-microfrontends-examples) 
+
+## Related Projects
+
+None yet.
+If you want to be listed here, create a pull request.
+
+## Servers supporting OpenMicrofrontends
+
+None yet.
+If you want to be listed here, create a pull request.
+
+## Contributing
+
+Any contribution is highly appreciated!
+
+You can contribute by
+
+ * Requesting new features
+ * Creating issues 
+ * Discussing ideas
+ * Submitting pull requests
+ * Spreading the word ;-)
+
