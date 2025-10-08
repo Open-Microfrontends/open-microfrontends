@@ -31,9 +31,9 @@ microfrontends:
       basePath: /
       buildManifest: build.yaml
       js:
+        moduleSystem: ESM
         initial:
           - Microfrontend.js
-        moduleSystem: ESM
         importMap:
           imports:
             externalModule1: https://ga.jspm.io/npm:externalModule1@1.2.2/index.js

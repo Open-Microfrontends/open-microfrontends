@@ -1,8 +1,8 @@
 import { resolve } from 'path';
 import { readFileSync, writeFileSync, mkdirSync } from 'fs';
 
-const SPEC_FILE = 'draft01.md';
-const SPEC_VERSION = 'Draft 1';
+const SPEC_FILE = 'spec-1-0-0.md';
+const SPEC_VERSION = '1.0.0';
 
 const spec = readFileSync(resolve(import.meta.dirname, '..', SPEC_FILE), 'utf-8');
 
@@ -25,9 +25,9 @@ const html = `
         editors: [{ 
             name: "Daniel Schwarz", url: "https://github.com/DanielMathis" 
         }, { 
-            name: "Jürgen Kofler", url: "https://github.com/nonblocking", company: "nonblocking.at gmbh"
+            name: "David Strohmaier", url: "https://github.com/davidst2017"
         }, { 
-            name: "Vladimir Nisevic", url: "https://github.com/niv0" 
+            name: "Jürgen Kofler", url: "https://github.com/nonblocking", company: "nonblocking.at gmbh" 
         }],
         format: "markdown"
     }

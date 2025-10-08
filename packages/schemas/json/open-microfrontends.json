@@ -1,5 +1,5 @@
 {
-  "$id": "https://open-microfrontends/schemas/1-0-0",
+  "$id": "https://open-microfrontends.org/schemas/1-0-0",
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$defs": {
     "I18NString": {
