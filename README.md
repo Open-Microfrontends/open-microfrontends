@@ -8,7 +8,7 @@ Think of it as [OpenAPI](https://www.openapis.org) for *Microfrontends*.
 
 The specification includes:
 
-* Basic metadata like name, title, description 
+ * Basic metadata like name, title, description 
  * The resources (js, css) and where to find them 
  * The schema of the *config* that can be provided when started 
  * The schema of messages the *Microfrontend* sends and receives (pub/sub)
@@ -26,10 +26,9 @@ The specification includes:
 - **Host Frontend:** The frontend part of the Host Application, which is used to start Microfrontends and provide means to interact with them.
 - **Backend API:** The API a Microfrontend uses to fetch data or perform actions. This can be a REST API, GraphQL, or any other type of API that the Microfrontend needs to function correctly.
 
-
 ## Specifications
 
- * [Draft 1](./spec/draft01.md)
+ * [Version 1.0.0](https://open-microfrontends.org/schemas/1-0-0)
 
 ## Introduction
 
@@ -44,12 +43,13 @@ servers:
   description: Local Test Server
 microfrontends:
 - name: My First Microfrontend
-  resources:
+  assets:
+    basePath: /public
     js:
-    - app1.js
-  paths:
-    resourcesBase: /public
-  globalLaunchFunction: startMyFirstMicrofrontend
+      moduleSystem: ESM
+      initial:
+        - Microfrontend.js
+  rendererFunctionName: startMyFirstMicrofrontend
   config:
     schema:
       type: object
@@ -71,19 +71,18 @@ microfrontends:
         required: ["ping"]
 ```
 
-You can use the [OpenMicrofrontends Generator](https://github.com/Open-Microfrontends/open-microfrontends-generator) to build Typescript types and render/start functions.
+You can use the [OpenMicrofrontends Generator](https://github.com/Open-Microfrontends/open-microfrontends-generator) to build TypeScript types and render/start functions.
 
-A render function based on the *renderersPlainJS* template would look like this:
+A render function based on the *renderers* template would look like this:
 
 ```ts
-import {onRenderMyFirstMicrofrontend} from './_generated/microfrontendsRenderers';
+import {MyFirstMicrofrontendRenderFunction, MyFirstMicrofrontendRenderFunctionName} from './_generated/microfrontendsRenderers';
 
-onRenderMyFirstMicrofrontend(async (host, context) => {
+const renderFn: MyFirstMicrofrontendRenderFunction = async (host, context) => {
    const {config, messageBus} = context;
    host.innerHTML = `
      <div>
         <h2>${config.welcomeMessage}</h2>
-        <button>test</button>
      </div>
    `;
    const onPing = () => { /* do something */ };
@@ -93,13 +92,18 @@ onRenderMyFirstMicrofrontend(async (host, context) => {
          messageBus.unsubscribe('ping', onPing);
       }
    }
-});
+}
+
+// Alternatively, you could export the render fn as global variable to window
+export default {
+    [MyFirstMicrofrontendRenderFunctionName]: renderFn,
+};
 ```
 
 All you need now is to put the code above into your index file, bundle it for web and add a server that provides 
 it at /public/app1.js (for the example above).
 
-For the client side with a start function based on the *hostIntegrationsBrowser* template, you would start the *Microfrontend* like this:
+For the client side with a start function based on the *startersBrowserStandalone* template, you would start the *Microfrontend* like this:
 
 ```ts
 import {startMyFirstMicrofrontend} from './_generated/microfrontendStarters';
@@ -107,7 +111,7 @@ import {startMyFirstMicrofrontend} from './_generated/microfrontendStarters';
 const hostElement = document.getElementById('root');
 
 const {close, messages} = await startMyFirstMicrofrontend('https://my-microfrontend-server.com', hostElement, {
-   // id: '1',
+   id: '1',
    // lang: 'en',
    // user,
    config: {
@@ -123,4 +127,5 @@ messages.publish('ping', { ping: true });
 
 ## Examples
 
-Check out the [OpenMicrofrontends Examples](https://github.com/Open-Microfrontends/open-microfrontends-examples) repository.
+ * [Example Microfrontend Descriptions](./packages/schemas/examples) 
+ * [Example Implementations of Microfrontends and Host Applications](https://github.com/Open-Microfrontends/open-microfrontends-examples) 
