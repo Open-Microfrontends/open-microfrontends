@@ -1,25 +1,25 @@
-import type {OpenMicrofrontendsServerSideRendererFunction} from '../lib/OpenMicrofrontendsServerSideRendererFunction';
+import type { OpenMicrofrontendsServerSideRendererFunction } from '../lib/OpenMicrofrontendsServerSideRendererFunction';
 
 type Config = {
-    name: string;
-}
+  name: string;
+};
 
 const renderer: OpenMicrofrontendsServerSideRendererFunction<Config> = async (context) => {
-    const name = context.config.name;
-    // @ts-expect-error
-    const name2 = context.config.name2;
+  const name = context.config.name;
+  // @ts-expect-error
+  const name2 = context.config.name2;
 
-    // @ts-expect-error
-    const foo = context.permissions.foo;
+  // @ts-expect-error
+  const foo = context.permissions.foo;
 
-    return {
-        html: '<html><body></body></html>',
-    };
+  return {
+    html: '<html><body></body></html>'
+  };
 };
 
 renderer({
-    id: '12312',
-    config: {
-        name: 'test',
-    },
+  id: '12312',
+  config: {
+    name: 'test'
+  }
 });

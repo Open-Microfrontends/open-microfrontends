@@ -14,9 +14,9 @@
   ],
   "scripts": {
     "validate": "lerna run validate",
-    "fix": "lerna run  fix",
-    "test": "lerna run  test",
-    "build": "lerna run  build",
+    "fix": "lerna run fix",
+    "test": "lerna run test",
+    "build": "lerna run build",
     "prepare": "husky"
   },
   "devDependencies": {

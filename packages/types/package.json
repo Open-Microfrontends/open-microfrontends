@@ -22,7 +22,7 @@
     "validate:format": "prettier --check lib",
     "validate:lint": "eslint",
     "validate": "npm run validate:types && npm run validate:format && npm run validate:lint",
-    "fix:format": "prettier --write lib",
+    "fix:format": "prettier --write lib test",
     "fix:lint": "eslint --fix",
     "fix": "npm run fix:format && npm run fix:lint",
     "generate": "json2ts ../schemas/dist/open-microfrontends.json lib/OpenMicrofrontendDescription.d.ts --no-unknownAny"

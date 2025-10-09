@@ -1,31 +1,31 @@
-import type {OpenMicrofrontendsRendererFunction} from '../lib/OpenMicrofrontendsRendererFunction';
+import type { OpenMicrofrontendsRendererFunction } from '../lib/OpenMicrofrontendsRendererFunction';
 
 type Config = {
-    name: string;
-}
+  name: string;
+};
 
 const renderer: OpenMicrofrontendsRendererFunction<Config> = async (hostEl, context) => {
-    const name = context.config.name;
-    // @ts-expect-error
-    const name2 = context.config.name2;
+  const name = context.config.name;
+  // @ts-expect-error
+  const name2 = context.config.name2;
 
-    // @ts-expect-error
-    const foo = context.permissions.foo;
+  // @ts-expect-error
+  const foo = context.permissions.foo;
 
-    // @ts-expect-error
-    const bar = context.apiProxyPaths.bar;
+  // @ts-expect-error
+  const bar = context.apiProxyPaths.bar;
 
-    // @ts-expect-error
-    context.messageBus.publish('ping', {});
+  // @ts-expect-error
+  context.messageBus.publish('ping', {});
 
-    return {};
+  return {};
 };
 
 const hostEl = document.createElement('div');
 
 renderer(hostEl, {
-    id: '12312',
-    config: {
-        name: 'test',
-    },
+  id: '12312',
+  config: {
+    name: 'test'
+  }
 });

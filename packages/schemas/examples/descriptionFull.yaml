@@ -1,4 +1,4 @@
-$schema: "../dist/open-microfrontends.json"
+$schema: '../dist/open-microfrontends.json'
 openMicrofrontends: 1.0.0
 info:
   title: OpenMicrofrontends Example
@@ -22,11 +22,6 @@ microfrontends:
       en: My First Microfrontend
       de: Mein erstes Microfrontend
     description: An example microfrontend that shows all the features of the OpenMicrofrontends schema
-    frontendPermissions:
-      - name: showDetails
-        description: The authenticated user is permitted to see details
-      - name: deletePermitted
-        description: The authenticated user is permitted to delete items
     assets:
       basePath: /
       buildManifest: build.yaml
@@ -40,9 +35,14 @@ microfrontends:
             externalModule2: https://ga.jspm.io/npm:externalModule2@5.1.8/index.js
       css:
         - styles.css
+    rendererFunctionName: startMyFirstMicrofrontend
+    frontendPermissions:
+      - name: showDetails
+        description: The authenticated user is permitted to see details
+      - name: deletePermitted
+        description: The authenticated user is permitted to delete items
     ssr:
       initialHtmlPath: /ssr
-    rendererFunctionName: startMyFirstMicrofrontend
     apiProxies:
       proxy1:
         description: Proxy for the internal BFF API
@@ -52,10 +52,10 @@ microfrontends:
       proxy2:
         description: A proxy for an external API
         targets:
-        - url: https://localhost:1234/api
-          description: Local
-        - url: http://my-api.my-namespace:1234/api
-          description: Test environment
+          - url: https://localhost:1234/api
+            description: Local
+          - url: http://my-api.my-namespace:1234/api
+            description: Test environment
     config:
       schema:
         type: object
