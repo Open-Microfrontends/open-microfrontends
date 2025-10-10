@@ -86,25 +86,27 @@ A render function based on the *renderers* template would look like this:
 import {MyFirstMicrofrontendRenderFunction, MyFirstMicrofrontendRenderFunctionName} from './_generated/microfrontendsRenderers';
 
 const renderFn: MyFirstMicrofrontendRenderFunction = async (host, context) => {
-   const {config, messageBus} = context;
-   host.innerHTML = `
-     <div>
-        <h2>${config.welcomeMessage}</h2>
-     </div>
-   `;
-   const onPing = () => { /* do something */ };
-   messageBus.subscribe('ping', onPing);
-   return {
-      onRemove: () => {
-         messageBus.unsubscribe('ping', onPing);
-      }
-   }
+  const {config, messageBus} = context;
+  host.innerHTML = `
+    <div>
+      <h2>${config.welcomeMessage}</h2>
+    </div>
+  `;
+  const onPing = () => { /* do something */ };
+  messageBus.subscribe('ping', onPing);
+  return {
+    onRemove: () => {
+      host.innerHTML = '';
+      messageBus.unsubscribe('ping', onPing);
+    }
+  }
 }
 
-// Alternatively, you could export the render fn as global variable to window
 export default {
-    [MyFirstMicrofrontendRenderFunctionName]: renderFn,
+  [MyFirstMicrofrontendRenderFunctionName]: renderFn,
 };
+// Alternatively:
+// window[MyFirstMicrofrontendRenderFunctionName] = renderFn;
 ```
 
 All you need now is to put the code above into your index file, bundle it for web and add a server that provides 
@@ -118,13 +120,13 @@ import {startMyFirstMicrofrontend} from './_generated/microfrontendStarters';
 const hostElement = document.getElementById('root');
 
 const {close, messages} = await startMyFirstMicrofrontend('https://my-microfrontend-server.com', hostElement, {
-   id: '1',
-   // lang: 'en',
-   // user,
-   config: {
-      welcomeMessage: 'Microfrontend Demo!',
-   },
-   messageBus: globalMessageBus, 
+    id: '1',
+    // lang: 'en',
+    // user,
+    config: {
+        welcomeMessage: 'Microfrontend Demo!',
+    },
+    messageBus: globalMessageBus, 
 });
 
 
