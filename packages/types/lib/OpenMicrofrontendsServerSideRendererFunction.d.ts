@@ -9,7 +9,7 @@ export type OpenMicrofrontendsSSRResponse = {
    */
   readonly html: string;
   /**
-   * JavaScript code to be injected into the <head> of Host Application page.
+   * JavaScript code to be injected into the <head> of the Host Application page.
    * MAY be delivered by the render function.
    */
   readonly injectHeadScript?: string;
@@ -49,8 +49,8 @@ export type OpenMicrofrontendsServerContext<
    */
   readonly config: CONFIG;
   /**
-   * Some Host Application context. M
-   * AY be provided by the Host Application.
+   * Some Host Application context.
+   * MAY be provided by the Host Application.
    */
   readonly hostContext?: {
     readonly hostApplicationName: string;

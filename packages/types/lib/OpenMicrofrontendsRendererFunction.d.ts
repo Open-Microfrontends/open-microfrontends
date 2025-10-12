@@ -72,13 +72,13 @@ export type OpenMicrofrontendsClientContext<
     : MessageBus<MESSAGES_PUBLISH, MESSAGES_SUBSCRIBE>;
 
   /**
-   * The Microfrontend was rendered server-side and the host element already contains the initial HTML.
+   * The Microfrontend was rendered server-side, and the host element already contains the initial HTML.
    * MUST be provided by the Host Application if the Microfrontend was rendered server-side.
    */
   readonly serverSideRendered?: boolean;
   /**
-   * Some Host Application context. M
-   * AY be provided by the Host Application.
+   * Some Host Application context.
+   * MAY be provided by the Host Application.
    */
   readonly hostContext?: {
     readonly hostApplicationName: string;

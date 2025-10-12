@@ -102,15 +102,16 @@ const renderFn: MyFirstMicrofrontendRenderFunction = async (host, context) => {
   }
 }
 
+// If you bundle your code to ESM oder SystemJS
 export default {
   [MyFirstMicrofrontendRenderFunctionName]: renderFn,
 };
-// Alternatively:
+// Or otherwise (this always works)
 // window[MyFirstMicrofrontendRenderFunctionName] = renderFn;
 ```
 
-All you need now is to put the code above into your index file, bundle it for web and add a server that provides 
-it at /public/app1.js (for the example above).
+All you need now is to put the code above into your index file, bundle it and add a server that provides 
+it at */public/Microfrontend.js* (for the example above).
 
 For the client side with a start function based on the *startersBrowserStandalone* template, you would start the *Microfrontend* like this:
 
