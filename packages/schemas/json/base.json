@@ -181,14 +181,14 @@
         "description": {
           "type": "string"
         },
-        "bffPath": {
+        "path": {
           "$ref": "#/$defs/RelativeWebPath"
         },
         "security": {
           "$ref": "#/$defs/Security"
         }
       },
-      "required": ["bffPath"],
+      "required": ["path"],
       "additionalProperties": false
     },
     "APIProxyConfigExternalTarget": {
