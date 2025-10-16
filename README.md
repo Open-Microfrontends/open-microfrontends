@@ -22,14 +22,25 @@ All code we provide is free and open source, and will be forever.
 The aim is to decouple *Microfrontends* from their integration and to treat *Microfrontends* exactly like *Microservices*
 with only a different formal description. 
 
-## Overview of components which are typically involved 
+## Component overview
 
-![Overview Diagram](./assets/overview.svg)
+**With Host Backend integration:**
+
+![Components](./assets/components.png)
+
+**Browser Standalone integration:**
+
+![Components Browser Standalone](./assets/components-browser-standalone.png)
+
+> [!NOTE]
+> With this setup all components (Microfrontend Server, APIs, ...) must be publicly accessible and CORS must be enabled.
+> Furthermore, some API security measures (e.g., BASIC), frontend permission and server-side rendering are not available.
 
 **Legend:**
+
 - **Microfrontend:** A Microfrontend is a JavaScript frontend bundled into JS and CSS files.
 - **Microfrontend Server:** A Microfrontend Server serves the Microfrontend assets according to the OpenMicrofrontend Description. Additionally, it should expose the OpenMicrofrontend Description itself, so Host Backend can dynamically register Microfrontends and react to changes. 
-- **Host Backend:** The backend part of the Host Application, which can be used to provide security, proxying of Backend APIs and Server -Side Rendering (SSR).
+- **Host Backend:** The backend part of the Host Application, which can be used to provide security, proxying of Backend APIs and Server-Side Rendering (SSR).
 - **Host Frontend:** The frontend part of the Host Application, which is used to start Microfrontends and provide means to interact with them.
 - **Backend API:** The API a Microfrontend uses to fetch data or perform actions. This can be a REST API, GraphQL, or any other type of API that the Microfrontend needs to function correctly.
 
