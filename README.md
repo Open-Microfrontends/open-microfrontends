@@ -1,5 +1,5 @@
-# OpenMicrofrontends 
-
+![OpenMicrofrontends](./assets/logo-with-text.png)
+---
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 [![GitHub CI](https://github.com/open-microfrontends/open-microfrontends/actions/workflows/validation.yml/badge.svg)](https://github.com/open-microfrontends/open-microfrontends/actions/workflows/validation.yml)
 
