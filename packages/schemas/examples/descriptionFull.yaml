@@ -24,7 +24,7 @@ microfrontends:
     description: An example microfrontend that shows all the features of the OpenMicrofrontends schema
     assets:
       basePath: /
-      buildManifest: build.yaml
+      buildManifest: /build.yaml
       js:
         moduleSystem: ESM
         initial:
@@ -39,7 +39,7 @@ microfrontends:
     ssr:
       path: /ssr
       security:
-        - ApiKeyAuth: [ ]
+        - ApiKeyAuth: []
     userPermissions:
       permissions:
         - name: showDetails
@@ -49,7 +49,7 @@ microfrontends:
       provided:
         path: /permissions
         security:
-          - ApiKeyAuth: [ ]
+          - ApiKeyAuth: []
     apiProxies:
       proxy1:
         description: Proxy for the internal BFF API

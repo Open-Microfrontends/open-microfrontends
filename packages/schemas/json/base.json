@@ -30,11 +30,11 @@
       "type": "string",
       "pattern": "^[a-zA-Z].*\\.css$"
     },
-    "RelativeJsonOrYamlPath": {
+    "AbsoluteJsonOrYamlPath": {
       "type": "string",
-      "pattern": "^[a-zA-Z].*\\.(json|yaml)$"
+      "pattern": "^/[a-zA-Z0-9-_/]*\\.(json|yaml)$"
     },
-    "RelativeWebPath": {
+    "AbsolutePath": {
       "type": "string",
       "pattern": "^/[a-zA-Z0-9-_/]*$"
     },
@@ -91,7 +91,7 @@
       "type": "object",
       "properties": {
         "basePath": {
-          "$ref": "#/$defs/RelativeWebPath",
+          "$ref": "#/$defs/AbsolutePath",
           "description": "The base path for assets (Default: /)"
         },
         "js": {
@@ -106,7 +106,7 @@
           "description": "A list of CSS assets"
         },
         "buildManifest": {
-          "$ref": "#/$defs/RelativeJsonOrYamlPath",
+          "$ref": "#/$defs/AbsoluteJsonOrYamlPath",
           "description": "Path to a build manifest containing a 'version' or 'timestamp' property that can be used by the Application Host for cache busting"
         }
       },
@@ -150,7 +150,7 @@
       "type": "object",
       "properties": {
         "path": {
-          "$ref": "#/$defs/RelativeWebPath",
+          "$ref": "#/$defs/AbsolutePath",
           "description": "The path of the route to generate the initial HTML for Hybrid Rendering"
         },
         "security": {
@@ -179,7 +179,7 @@
       "type": "object",
       "properties": {
         "path": {
-          "$ref": "#/$defs/RelativeWebPath",
+          "$ref": "#/$defs/AbsolutePath",
           "description": "The path of the route to get the calculated user permissions"
         },
         "security": {
@@ -216,7 +216,7 @@
           "type": "string"
         },
         "path": {
-          "$ref": "#/$defs/RelativeWebPath"
+          "$ref": "#/$defs/AbsolutePath"
         },
         "security": {
           "$ref": "#/$defs/Security"
@@ -277,7 +277,7 @@
         }
       },
       "additionalProperties": false,
-      "description": "Defines private API endpoints the Host Application needs to provide relative paths for"
+      "description": "Defines private API endpoints the Host Application needs to provide paths for"
     },
     "Config": {
       "type": "object",
