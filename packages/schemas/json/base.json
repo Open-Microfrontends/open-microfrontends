@@ -160,7 +160,7 @@
       "required": ["path"],
       "additionalProperties": false
     },
-    "FrontendPermission": {
+    "Permission": {
       "type": "object",
       "properties": {
         "name": {
@@ -173,6 +173,37 @@
         }
       },
       "required": ["name"],
+      "additionalProperties": false
+    },
+    "UserPermissionProvider": {
+      "type": "object",
+      "properties": {
+        "path": {
+          "$ref": "#/$defs/RelativeWebPath",
+          "description": "The path of the route to get the calculated user permissions"
+        },
+        "security": {
+          "$ref": "#/$defs/Security"
+        }
+      },
+      "required": ["path"],
+      "additionalProperties": false
+    },
+    "UserPermissions": {
+      "type": "object",
+      "description": "User permissions used in this Microfrontend for fine grained security",
+      "properties": {
+        "permissions": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Permission"
+          }
+        },
+        "provided": {
+          "$ref": "#/$defs/UserPermissionProvider"
+        }
+      },
+      "required": ["permissions"],
       "additionalProperties": false
     },
     "Security": {
@@ -311,12 +342,8 @@
         "ssr": {
           "$ref": "#/$defs/SSR"
         },
-        "frontendPermissions": {
-          "description": "Defines permissions used within this Microfrontend for fine grained security",
-          "type": "array",
-          "items": {
-            "$ref": "#/$defs/FrontendPermission"
-          }
+        "userPermissions": {
+          "$ref": "#/$defs/UserPermissions"
         },
         "rendererFunctionName": {
           "type": "string",

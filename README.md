@@ -34,7 +34,7 @@ with only a different formal description.
 
 > [!NOTE]
 > With this setup all components (Microfrontend Server, APIs, ...) must be publicly accessible and CORS must be enabled.
-> Furthermore, some API security measures (e.g., BASIC), frontend permission and server-side rendering are not available.
+> Furthermore, some API security measures (e.g., BASIC), user permission and server-side rendering are not available.
 
 **Legend:**
 

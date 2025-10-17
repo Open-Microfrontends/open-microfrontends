@@ -471,10 +471,7 @@ export interface Microfrontend {
   description?: string;
   assets: Assets;
   ssr?: SSR;
-  /**
-   * Defines permissions used within this Microfrontend for fine grained security
-   */
-  frontendPermissions?: FrontendPermission[];
+  userPermissions?: UserPermissions;
   /**
    * The name of the function that can be used in the browser to start this Microfrontend
    */
@@ -526,7 +523,14 @@ export interface SSR {
 export interface SecurityRequirement {
   [k: string]: string[];
 }
-export interface FrontendPermission {
+/**
+ * User permissions used in this Microfrontend for fine grained security
+ */
+export interface UserPermissions {
+  permissions: Permission[];
+  provided?: UserPermissionProvider;
+}
+export interface Permission {
   /**
    * The name of the permission
    */
@@ -535,6 +539,13 @@ export interface FrontendPermission {
    * The description what exactly the permission controls
    */
   description?: string;
+}
+export interface UserPermissionProvider {
+  /**
+   * The path of the route to get the calculated user permissions
+   */
+  path: string;
+  security?: Security;
 }
 /**
  * Defines private API endpoints the Host Application needs to provide relative paths for

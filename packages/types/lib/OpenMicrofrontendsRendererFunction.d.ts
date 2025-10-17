@@ -47,8 +47,8 @@ export type OpenMicrofrontendsClientContext<
     readonly [otherProp: string]: unknown;
   };
   /**
-   * Evaluated frontend permissions.
-   * MUST be provided by the Host Application if *frontendPermissions* are defined in the Microfrontend Description.
+   * Evaluated user permissions.
+   * MUST be provided by the Host Application if *userPermissions* are defined in the Microfrontend Description.
    */
   readonly permissions: PERMISSIONS;
   /**

@@ -40,11 +40,16 @@ microfrontends:
       path: /ssr
       security:
         - ApiKeyAuth: [ ]
-    frontendPermissions:
-      - name: showDetails
-        description: The authenticated user is permitted to see details
-      - name: deletePermitted
-        description: The authenticated user is permitted to delete items
+    userPermissions:
+      permissions:
+        - name: showDetails
+          description: The authenticated user is permitted to see details
+        - name: deletePermitted
+          description: The authenticated user is permitted to delete items
+      provided:
+        path: /permissions
+        security:
+          - ApiKeyAuth: [ ]
     apiProxies:
       proxy1:
         description: Proxy for the internal BFF API
