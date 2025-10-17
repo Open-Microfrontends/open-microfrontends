@@ -46,7 +46,7 @@ with only a different formal description.
 
 ## Specifications
 
- * [Version 1.0.0](https://open-microfrontends.org/schemas/1-0-0)
+ * [Version 1.0.0](https://open-microfrontends.org/specs/1-0-0)
 
 ## Introduction
 
