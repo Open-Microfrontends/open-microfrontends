@@ -37,7 +37,9 @@ microfrontends:
         - styles.css
     rendererFunctionName: startMyFirstMicrofrontend
     ssr:
-      initialHtmlPath: /ssr
+      path: /ssr
+      security:
+        - ApiKeyAuth: [ ]
     frontendPermissions:
       - name: showDetails
         description: The authenticated user is permitted to see details

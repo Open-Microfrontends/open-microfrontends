@@ -6,7 +6,7 @@ import AJV from 'ajv/dist/2020';
 import PATH_TO_JSON_SCHEMAS from '../json/path';
 
 describe('Microfrontents Definitions', () => {
-  it('validates full1.json', async () => {
+  it('validates descriptionFull.json', async () => {
     const schema = JSON.parse(
       readFileSync(resolve(PATH_TO_JSON_SCHEMAS, 'open-microfrontends.json')).toString('utf-8')
     );

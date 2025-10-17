@@ -149,12 +149,15 @@
     "SSR": {
       "type": "object",
       "properties": {
-        "initialHtmlPath": {
+        "path": {
           "$ref": "#/$defs/RelativeWebPath",
           "description": "The path of the route to generate the initial HTML for Hybrid Rendering"
+        },
+        "security": {
+          "$ref": "#/$defs/Security"
         }
       },
-      "required": ["initialHtmlPath"],
+      "required": ["path"],
       "additionalProperties": false
     },
     "FrontendPermission": {
