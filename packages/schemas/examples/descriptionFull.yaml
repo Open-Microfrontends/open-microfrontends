@@ -24,7 +24,7 @@ microfrontends:
     description: An example microfrontend that shows all the features of the OpenMicrofrontends schema
     assets:
       basePath: /
-      buildManifest: /build.yaml
+      buildManifestPath: /build.yaml
       js:
         moduleSystem: ESM
         initial:

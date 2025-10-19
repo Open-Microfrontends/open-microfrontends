@@ -105,12 +105,13 @@
           },
           "description": "A list of CSS assets"
         },
-        "buildManifest": {
+        "buildManifestPath": {
           "$ref": "#/$defs/AbsoluteJsonOrYamlPath",
           "description": "Path to a build manifest containing a 'version' or 'timestamp' property that can be used by the Application Host for cache busting"
         }
       },
-      "required": ["js"]
+      "required": ["js"],
+      "additionalProperties": false
     },
     "JavaScriptAssets": {
       "type": "object",
