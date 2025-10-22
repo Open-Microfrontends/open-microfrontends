@@ -12,7 +12,7 @@ describe('Microfrontends Schema', () => {
 
     const ajv = new AJV({
       strict: false,
-      loadSchema: () => Promise.reject()
+      loadSchema: () => Promise.reject(),
     });
     addFormats(ajv);
     const compiled = await ajv.compileAsync(schema);

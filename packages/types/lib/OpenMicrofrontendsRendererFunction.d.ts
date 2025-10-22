@@ -4,7 +4,7 @@ type UndefinedToOptional<T> = {
 
 type MessageBus<
   MESSAGES_PUBLISH extends Record<string, object> | undefined,
-  MESSAGES_SUBSCRIBE extends Record<string, object> | undefined
+  MESSAGES_SUBSCRIBE extends Record<string, object> | undefined,
 > = {
   publish<T extends keyof MESSAGES_PUBLISH>(topic: T, data: MESSAGES_PUBLISH[T]): void;
   subscribe<T extends keyof MESSAGES_SUBSCRIBE>(topic: T, cb: (data: MESSAGES_SUBSCRIBE[T]) => void): void;
@@ -25,7 +25,7 @@ export type OpenMicrofrontendsClientContext<
   PERMISSIONS extends Record<string, boolean> | undefined,
   API_PROXY_PATHS extends Record<string, string> | undefined,
   MESSAGES_PUBLISH extends Record<string, object> | undefined,
-  MESSAGES_SUBSCRIBE extends Record<string, object> | undefined
+  MESSAGES_SUBSCRIBE extends Record<string, object> | undefined,
 > = UndefinedToOptional<{
   /**
    * The unique ID of this Microfrontend instance.
@@ -91,7 +91,7 @@ export type OpenMicrofrontendsRendererFunction<
   PERMISSIONS extends Record<string, boolean> | undefined = undefined,
   API_PROXY_PATHS extends Record<string, string> | undefined = undefined,
   MESSAGES_PUBLISH extends Record<string, object> | undefined = undefined,
-  MESSAGES_SUBSCIBE extends Record<string, object> | undefined = undefined
+  MESSAGES_SUBSCIBE extends Record<string, object> | undefined = undefined,
 > = (
   hostEl: HTMLElement,
   context: OpenMicrofrontendsClientContext<CONFIG, PERMISSIONS, API_PROXY_PATHS, MESSAGES_PUBLISH, MESSAGES_SUBSCIBE>

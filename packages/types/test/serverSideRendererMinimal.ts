@@ -13,13 +13,13 @@ const renderer: OpenMicrofrontendsServerSideRendererFunction<Config> = async (co
   const foo = context.permissions.foo;
 
   return {
-    html: '<html><body></body></html>'
+    html: '<html><body></body></html>',
   };
 };
 
 renderer({
   id: '12312',
   config: {
-    name: 'test'
-  }
+    name: 'test',
+  },
 });

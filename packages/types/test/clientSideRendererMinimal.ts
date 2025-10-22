@@ -26,6 +26,6 @@ const hostEl = document.createElement('div');
 renderer(hostEl, {
   id: '12312',
   config: {
-    name: 'test'
-  }
+    name: 'test',
+  },
 });

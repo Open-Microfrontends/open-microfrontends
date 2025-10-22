@@ -27,7 +27,7 @@ const renderer: OpenMicrofrontendsRendererFunction<Config, Permissions, ApiProxy
 
   // @ts-expect-error
   context.messageBus.publish('ping2', {
-    ping: true
+    ping: true,
   });
 
   return {};
@@ -38,24 +38,24 @@ const hostEl = document.createElement('div');
 renderer(hostEl, {
   id: '12312',
   config: {
-    name: 'test'
+    name: 'test',
   },
   permissions: {
     perm1: false,
-    perm2: false
+    perm2: false,
   },
   apiProxyPaths: {
     api1: 'http://localhost:3000',
-    api2: 'http://localhost:3001'
+    api2: 'http://localhost:3001',
   },
   hostContext: {
     hostApplicationName: 'CRM Cockpit',
     services: {
       getSharedState: async () => {
         return {};
-      }
-    }
-  }
+      },
+    },
+  },
 });
 
 renderer(hostEl, {
@@ -64,10 +64,10 @@ renderer(hostEl, {
   config: {},
   // @ts-expect-error
   permissions: {
-    perm1: false
+    perm1: false,
   },
   // @ts-expect-error
   apiProxyPaths: {
-    api1: 'http://localhost:3000'
-  }
+    api1: 'http://localhost:3000',
+  },
 });

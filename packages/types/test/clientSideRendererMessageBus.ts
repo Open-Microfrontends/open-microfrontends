@@ -29,7 +29,7 @@ const renderer: OpenMicrofrontendsRendererFunction<
   const name = context.config.name;
 
   context.messageBus.publish('ping', {
-    ping: true
+    ping: true,
   });
 
   context.messageBus.subscribe('newCustomerSelected', (message) => {
@@ -40,12 +40,12 @@ const renderer: OpenMicrofrontendsRendererFunction<
 
   context.messageBus.publish('newCustomerSelected', {
     // @ts-expect-error
-    ping: true
+    ping: true,
   });
 
   // @ts-expect-error
   context.messageBus.publish('ping2', {
-    ping: true
+    ping: true,
   });
 
   return {};
@@ -56,13 +56,13 @@ const hostEl = document.createElement('div');
 renderer(hostEl, {
   id: '12312',
   config: {
-    name: 'test'
+    name: 'test',
   },
   messageBus: {
     publish(topic: string, data: any) {},
     subscribe(topic: string, cb: (data: any) => void) {},
-    unsubscribe(topic: string, cb: (data: any) => void) {}
-  }
+    unsubscribe(topic: string, cb: (data: any) => void) {},
+  },
 });
 
 renderer(hostEl, {
@@ -71,14 +71,14 @@ renderer(hostEl, {
   config: {},
   // @ts-expect-error
   messageBus: {
-    publish(topic: string, data: any) {}
+    publish(topic: string, data: any) {},
   },
   hostContext: {
     hostApplicationName: 'CRM Cockpit',
     services: {
       getSharedState: async () => {
         return {};
-      }
-    }
-  }
+      },
+    },
+  },
 });

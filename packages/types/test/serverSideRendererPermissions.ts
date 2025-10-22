@@ -17,22 +17,22 @@ const renderer: OpenMicrofrontendsServerSideRendererFunction<Config, Permissions
   const perm3 = context.permissions.perm3;
 
   return {
-    html: '<html><body></body></html>'
+    html: '<html><body></body></html>',
   };
 };
 
 renderer({
   id: '12312',
   config: {
-    name: 'test'
+    name: 'test',
   },
   permissions: {
     perm1: false,
-    perm2: false
+    perm2: false,
   },
   hostContext: {
-    hostApplicationName: 'CRM Cockpit'
-  }
+    hostApplicationName: 'CRM Cockpit',
+  },
 });
 
 renderer({
@@ -41,6 +41,6 @@ renderer({
   config: {},
   // @ts-expect-error
   permissions: {
-    perm1: false
-  }
+    perm1: false,
+  },
 });

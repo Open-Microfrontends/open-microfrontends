@@ -17,7 +17,7 @@ export type OpenMicrofrontendsSSRResponse = {
 
 export type OpenMicrofrontendsServerContext<
   CONFIG extends Record<string, any>,
-  PERMISSIONS extends Record<string, boolean> | undefined
+  PERMISSIONS extends Record<string, boolean> | undefined,
 > = UndefinedToOptional<{
   /**
    * The unique ID of this Microfrontend instance.
@@ -60,5 +60,5 @@ export type OpenMicrofrontendsServerContext<
 
 export type OpenMicrofrontendsServerSideRendererFunction<
   CONFIG extends Record<string, any>,
-  PERMISSIONS extends Record<string, boolean> | undefined = undefined
+  PERMISSIONS extends Record<string, boolean> | undefined = undefined,
 > = (requestBody: OpenMicrofrontendsServerContext<CONFIG, PERMISSIONS>) => Promise<OpenMicrofrontendsSSRResponse>;
