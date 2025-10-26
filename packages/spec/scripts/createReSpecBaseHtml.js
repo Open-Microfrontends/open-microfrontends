@@ -1,8 +1,8 @@
 import { resolve } from 'path';
 import { readFileSync, writeFileSync, mkdirSync } from 'fs';
 
-const SPEC_FILE = 'spec-1-0-0.md';
-const SPEC_VERSION = '1.0.0';
+const SPEC_FILE = process.argv[3];
+const SPEC_VERSION = process.argv[2];
 
 const spec = readFileSync(resolve(import.meta.dirname, '..', SPEC_FILE), 'utf-8');
 
@@ -12,7 +12,7 @@ const html = `
 <title>OpenMicrofrontends Specification ${SPEC_VERSION}</title>
 <script src="https://www.w3.org/Tools/respec/respec-w3c" class="remove" defer></script>
 <script>
-    var respecConfig = {
+    const respecConfig = {
         specStatus: "base",
         shortName: "OMS",
         historyURI: null,
@@ -28,7 +28,7 @@ const html = `
         }, {
             name: "Vladimir Nisevic", url: "https://github.com/niv0" 
         }],
-        format: "markdown"
+        format: "markdown",
     }
 </script>
 </head>    
