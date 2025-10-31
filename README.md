@@ -9,7 +9,7 @@ Think of it as [OpenAPI](https://www.openapis.org) for *Microfrontends*.
 The specification includes:
 
  * Basic metadata like name, title, description 
- * The resources (js, css) and where to find them 
+ * The assets (js, css) and how to load them
  * The schema of the *config* that can be provided when started 
  * The schema of messages the *Microfrontend* sends and receives (pub/sub)
  * API proxies that are required to access (protected) backends 
@@ -19,16 +19,18 @@ The specification includes:
 It is a community effort to provide a way to describe *Microfrontends* and how to integrate them in a standardized way.
 All code we provide is free and open source, and will be forever.
 
-The specification makes it possible to decouple *Microfrontend* development from their integration and to treat *Microfrontends* exactly like *Microservices*
+This specification makes it possible to decouple *Microfrontend* development from their integration and to treat *Microfrontends* exactly like *Microservices*
 with only a different formal description.
 
-## Component overview
+## Terminology
 
-**With Host Backend integration:**
+Here is an overview of the terminology and component names used in the specifications and in the documentation of this project.
+
+**Components with Host Backend integration:**
 
 ![Components](./assets/components.png)
 
-**Browser Standalone Setup:**
+**Components in a Browser Standalone Setup:**
 
 ![Components Browser Standalone](./assets/components-browser-standalone.png)
 
@@ -36,24 +38,28 @@ with only a different formal description.
 > With this setup all components (Microfrontend Server, APIs, ...) must be publicly accessible and CORS must be enabled.
 > Furthermore, some API security measures (e.g., BASIC), user permission and server-side rendering are not available.
 
-**Legend:**
-
 - **Microfrontend:** A Microfrontend is a JavaScript frontend bundled into JS and CSS files.
-- **Microfrontend Server:** A Microfrontend Server serves the Microfrontend assets according to the OpenMicrofrontend Description. Additionally, it should expose the OpenMicrofrontend Description itself, so Host Backend can dynamically register Microfrontends and react to changes. 
-- **Host Backend:** The backend part of the Host Application, which can be used to provide security, proxying of Backend APIs and Server-Side Rendering (SSR).
-- **Host Frontend:** The frontend part of the Host Application, which is used to start Microfrontends and provide means to interact with them.
-- **Backend API:** The API a Microfrontend uses to fetch data or perform actions. This can be a REST API, GraphQL, or any other type of API that the Microfrontend needs to function correctly.
+- **Microfrontend Server:** A *Microfrontend Server* serves the *Microfrontend* assets according to the *OpenMicrofrontend Description*. Additionally, it should expose the *OpenMicrofrontend Description* itself, so Host Backend can dynamically register *Microfrontends* and react to changes.
+- **Host Backend:** The backend part of the *Host Application*, which can be used to provide security, proxying of Backend APIs and Server-Side Rendering (SSR).
+- **Host Frontend:** The frontend part of the *Host Application*, which is used to start *Microfrontends* and provide means to interact with them.
+- **Backend API:** The API a *Microfrontend* uses to fetch data or perform actions. This can be a REST API, GraphQL, or any other type of API that the *Microfrontend*770 needs to function correctly.
 
-## Specifications
+## Getting Started
 
- * [Version 1.0.0](https://open-microfrontends.org/specs/1-0-0)
-
-## Quickstart
-
-The first step is to create a *Description* of your *Microfrontends*, which acts as contract between the Host Application and the Microfrontends.
+The first step is to create a *Description* of your *Microfrontends* for your new (or existing) *Microfrontend*.
+The *Description* acts as a contract between the *Host Application* and the *Microfrontends Server*.
 A definition can be written as YAML or JSON and can contain multiple *Microfrontends*. 
 
-Here is an example:
+Things you have to take into consideration for the *Description*:
+
+ * What are my initial assets and which module system do/will I use?
+ * Does my *Microfrontend* require proxying of APIs and assets (because it is not publicly accessible or the APIs require security)
+ * Does my *Microfrontend* require a *configuration* at startup and how does it look?
+ * Will my *Microfrontend* send or receive messages from other *Microfrontends* on a page? And how will the messages look?
+ * Does my *Microfrontend* has functionality that depends on the users *Permissions*?
+ * Does/should my *Microfrontend* provide Server-Side Rendering (SSR)?
+
+Here a simple example of a *Description*:
 
 ```yaml
 openMicrofrontends: 1.0.0
@@ -96,9 +102,9 @@ You can use the [OpenMicrofrontends Generator](https://github.com/Open-Microfron
 The following needs to be generated:
 
  * A *Renderer* interface on the *Microfrontend* side  
- * A *Starter* and (in necessary) *Host Backend Integrations* on the *Application Host*
+ * A *Starter* and (if necessary) *Host Backend Integrations* on the *Application Host*
 
-Here is an example *Renderer* implementation based an interface generated by [OpenMicrofrontends Generator](https://github.com/Open-Microfrontends/open-microfrontends-generator):
+Here is an example *Renderer* implementation based on an interface generated by [OpenMicrofrontends Generator](https://github.com/Open-Microfrontends/open-microfrontends-generator):
 
 ```ts
 import {MyFirstMicrofrontendRenderFunction, MyFirstMicrofrontendRenderFunctionName} from './_generated/microfrontendsRenderers';
@@ -111,6 +117,7 @@ const renderFn: MyFirstMicrofrontendRenderFunction = async (host, context) => {
     </div>
   `;
   const onPing = () => { /* do something */ };
+  // Type safe!
   messageBus.subscribe('ping', onPing);
   return {
     onRemove: () => {
@@ -149,11 +156,10 @@ const {close, messages} = await startMyFirstMicrofrontend('https://my-microfront
 });
 
 
-// Send a message to the Microfrontend
+// Send a message to the Microfrontend - type-safe!
 messages.publish('ping', { ping: true });
 ```
-
-### JSON Schema 
+### JSON Schema
 
 The latest version can be found here: [https://open-microfrontends.org/schemas/1-0-0](https://open-microfrontends.org/schemas/1-0-0)
 
@@ -167,12 +173,19 @@ You could also use the *@open-microfrontends/schemas* package to validate your *
 }
 ```
 
-openMicrofrontends: 1.0.0
 ```yaml
 $schema: "./node_modules/@open-microfrontends/schemas/dist/open-microfrontends.json"
 openMicrofrontends: 1.0.0
 # ...
 ```
+
+## Specification
+
+* [Version 1.0.0](https://open-microfrontends.org/specs/1-0-0)
+
+## Documentation
+
+* [Homepage](https://open-microfrontends.org)
 
 ## Examples
 
