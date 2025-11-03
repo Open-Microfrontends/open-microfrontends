@@ -19,7 +19,7 @@ The specification includes:
 It is a community effort to provide a way to describe *Microfrontends* and how to integrate them in a standardized way.
 All code we provide is free and open source, and will be forever.
 
-This specification makes it possible to decouple *Microfrontend* development from their integration and to treat *Microfrontends* exactly like *Microservices*
+The specification makes it possible to decouple *Microfrontend* development from their integration into applications, and to treat *Microfrontends* exactly like *Microservices*
 with only a different formal description.
 
 ## Terminology
