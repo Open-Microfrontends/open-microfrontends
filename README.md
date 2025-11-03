@@ -10,7 +10,7 @@ The specification includes:
 
  * Basic metadata like name, title, description 
  * The assets (js, css) and how to load them
- * The schema of the *config* that can be provided when started 
+ * The schema of the *config* object that can be provided when starting the Microfrontend 
  * The schema of messages the *Microfrontend* sends and receives (pub/sub)
  * API proxies that are required to access (protected) backends 
  * Security hints
@@ -62,6 +62,7 @@ Things you have to take into consideration for the *Description*:
 Here a simple example of a *Description*:
 
 ```yaml
+$schema: 'https://open-microfrontends.org/schemas/1-0-0.json'
 openMicrofrontends: 1.0.0
 servers:
 - url: 'http://localhost:7890'
@@ -158,25 +159,6 @@ const {close, messages} = await startMyFirstMicrofrontend('https://my-microfront
 
 // Send a message to the Microfrontend - type-safe!
 messages.publish('ping', { ping: true });
-```
-### JSON Schema
-
-The latest version can be found here: [https://open-microfrontends.org/schemas/1-0-0](https://open-microfrontends.org/schemas/1-0-0)
-
-You could also use the *@open-microfrontends/schemas* package to validate your *Description*:
-
-```json
-{
-  "devDependencies": {
-    "@open-microfrontends/schemas": "^1.0.0"
-  }
-}
-```
-
-```yaml
-$schema: "./node_modules/@open-microfrontends/schemas/dist/open-microfrontends.json"
-openMicrofrontends: 1.0.0
-# ...
 ```
 
 ## Specification
