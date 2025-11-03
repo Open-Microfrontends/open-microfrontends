@@ -4,6 +4,7 @@
   "author": "OpenMicrofrontends Contributers",
   "license": "MIT",
   "version": "1.0.0",
+  "homepage": "https://www.open-microfrontends.org",
   "repository": {
     "type": "git",
     "url": "git+https://github.com/Open-Microfrontends/open-microfrontends.git"
