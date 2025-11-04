@@ -17,8 +17,8 @@ const html = `
         shortName: "OMS",
         historyURI: null,
         latestVersion: null,
-        thisVersion: "https://www.open-microfrontends.org/spec/${SPEC_FILE}",
-        canonicalURI: "https://www.open-microfrontends.org/spec/${SPEC_FILE}",
+        thisVersion: "https://www.open-microfrontends.org/specs/${SPEC_VERSION}.html",
+        canonicalURI: "https://www.open-microfrontends.org/specs/${SPEC_VERSION}.html",
         editors: [{ 
             name: "Daniel Schwarz", url: "https://github.com/DanielMathis" 
         }, { 
