@@ -490,7 +490,7 @@ export interface Assets {
    */
   css?: RelativeCssPath[];
   /**
-   * Path to a build manifest containing a 'version' or 'timestamp' property that can be used by the Application Host for cache busting
+   * Path to a build manifest containing a 'version' or 'timestamp' property that can be used by the Host Application for cache busting
    */
   buildManifestPath?: string;
 }
