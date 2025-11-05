@@ -1,4 +1,4 @@
-import type { OpenMicrofrontendsRendererFunction } from '../lib/OpenMicrofrontendsRendererFunction';
+import type { OpenMicrofrontendsRenderer } from '../lib/OpenMicrofrontendsRenderer';
 
 type Config = {
   name: string;
@@ -14,7 +14,7 @@ type ApiProxyPaths = {
   api2: string;
 };
 
-const renderer: OpenMicrofrontendsRendererFunction<Config, Permissions, ApiProxyPaths> = async (hostEl, context) => {
+const renderer: OpenMicrofrontendsRenderer<Config, Permissions, ApiProxyPaths> = async (hostEl, context) => {
   const name = context.config.name;
 
   const ok: boolean = context.permissions.perm1;

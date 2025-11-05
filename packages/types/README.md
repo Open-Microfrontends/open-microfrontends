@@ -17,21 +17,21 @@ const microfrontend: Microfrontend = {
 ``` 
 
 ```typescript
-import type { OpenMicrofrontendsRendererFunction } from '@open-microfrontends/types/OpenMicrofrontendsRendererFunction';
+import type { OpenMicrofrontendsRendererer } from '@open-microfrontends/types/OpenMicrofrontendsRenderer';
 
-// Create a client-side renderer function
-const renderer: OpenMicrofrontendsRendererFunction<Config> = async (hostEl, context) => {
+// Create a client-side Renderer
+const renderer: OpenMicrofrontendsRendererer<Config> = async (hostEl, context) => {
    // ...
 };
 
 ```
 
 ```typescript
-import type { OpenMicrofrontendsServerSideRendererFunction } from '@open-microfrontends/types/OpenMicrofrontendsServerSideRendererFunction';
+import type { OpenMicrofrontendsServerSideRenderer } from '@open-microfrontends/types/OpenMicrofrontendsServerSideRenderer';
 
-// Create a server-side renderer function
+// Create a server-side Renderer
 
-const renderer: OpenMicrofrontendsServerSideRendererFunction<Config> = async (context) => {
+const renderer: OpenMicrofrontendsServerSideRenderer<Config> = async (context) => {
     // ...
 };
 ```

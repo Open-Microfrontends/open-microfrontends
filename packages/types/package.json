@@ -12,8 +12,8 @@
   "type": "module",
   "exports": {
     "./OpenMicrofrontendDescription": "./lib/OpenMicrofrontendDescription.d.ts",
-    "./OpenMicrofrontendsRendererFunction": "./lib/OpenMicrofrontendsRendererFunction.d.ts",
-    "./OpenMicrofrontendsServerSideRendererFunction": "./lib/OpenMicrofrontendsServerSideRendererFunction.d.ts"
+    "./OpenMicrofrontendsRenderer": "./lib/OpenMicrofrontendsRenderer.d.ts",
+    "./OpenMicrofrontendsServerSideRenderer": "./lib/OpenMicrofrontendsServerSideRenderer.d.ts"
   },
   "files": [
     "lib"

@@ -14,7 +14,7 @@ type MessageBus<
 export type OpenMicrofrontendLifecycleHooks = {
   /**
    * Lifecycle callbacks.
-   * MAY be provided by the render function.
+   * MAY be provided by the Renderer.
    * MUST be called by the Host Application when the Microfrontend is going to be removed.
    */
   readonly onRemove?: () => void | Promise<void>;
@@ -86,7 +86,7 @@ export type OpenMicrofrontendsClientContext<
   };
 }>;
 
-export type OpenMicrofrontendsRendererFunction<
+export type OpenMicrofrontendsRenderer<
   CONFIG extends Record<string, any>,
   PERMISSIONS extends Record<string, boolean> | undefined = undefined,
   API_PROXY_PATHS extends Record<string, string> | undefined = undefined,

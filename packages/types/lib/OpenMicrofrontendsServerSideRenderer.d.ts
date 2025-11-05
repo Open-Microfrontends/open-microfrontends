@@ -5,12 +5,12 @@ type UndefinedToOptional<T> = {
 export type OpenMicrofrontendsSSRResponse = {
   /**
    * The rendered HTML.
-   * MUST be delivered by the render function.
+   * MUST be delivered by the Renderer.
    */
   readonly html: string;
   /**
    * JavaScript code to be injected into the <head> of the Host Application page.
-   * MAY be delivered by the render function.
+   * MAY be delivered by the Renderer.
    */
   readonly injectHeadScript?: string;
 };
@@ -58,7 +58,7 @@ export type OpenMicrofrontendsServerContext<
   };
 }>;
 
-export type OpenMicrofrontendsServerSideRendererFunction<
+export type OpenMicrofrontendsServerSideRenderer<
   CONFIG extends Record<string, any>,
   PERMISSIONS extends Record<string, boolean> | undefined = undefined,
 > = (requestBody: OpenMicrofrontendsServerContext<CONFIG, PERMISSIONS>) => Promise<OpenMicrofrontendsSSRResponse>;

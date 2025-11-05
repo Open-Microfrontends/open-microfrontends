@@ -1,4 +1,4 @@
-import type { OpenMicrofrontendsRendererFunction } from '../lib/OpenMicrofrontendsRendererFunction';
+import type { OpenMicrofrontendsRenderer } from '../lib/OpenMicrofrontendsRenderer';
 
 type Config = {
   name: string;
@@ -19,7 +19,7 @@ type MessagesSubscribe = {
   };
 };
 
-const renderer: OpenMicrofrontendsRendererFunction<
+const renderer: OpenMicrofrontendsRenderer<
   Config,
   undefined,
   undefined,

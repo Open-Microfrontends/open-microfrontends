@@ -1,4 +1,4 @@
-import type { OpenMicrofrontendsServerSideRendererFunction } from '../lib/OpenMicrofrontendsServerSideRendererFunction';
+import type { OpenMicrofrontendsServerSideRenderer } from '../lib/OpenMicrofrontendsServerSideRenderer';
 
 type Config = {
   name: string;
@@ -9,7 +9,7 @@ type Permissions = {
   perm2: boolean;
 };
 
-const renderer: OpenMicrofrontendsServerSideRendererFunction<Config, Permissions> = async (context) => {
+const renderer: OpenMicrofrontendsServerSideRenderer<Config, Permissions> = async (context) => {
   const name = context.config.name;
 
   const ok: boolean = context.permissions.perm1;
