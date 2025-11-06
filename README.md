@@ -35,8 +35,8 @@ And here for a simplified, **Browser Standalone**, setup:
 ![Components Browser Standalone](./assets/components-browser-standalone.png)
 
 > [!NOTE]
-> With the simplified setup all components (Microfrontend Server, APIs, ...) must be publicly accessible and CORS must be enabled.
-> Furthermore, some API security measures (e.g., BASIC), user permission and server-side rendering are not available.
+> With the simplified setup, all components (Microfrontend Server, APIs, ...) must be publicly accessible and CORS must be enabled.
+> Furthermore, some API security requirements (e.g., BASIC), user permissions and server-side rendering are not available.
 
 - **Microfrontend:** A Microfrontend is a JavaScript frontend bundled into JS and CSS files.
 - **Microfrontend Server:** A *Microfrontend Server* serves the *Microfrontend* assets according to the *OpenMicrofrontend Description*. Additionally, it should expose the *OpenMicrofrontend Description* itself, so Host Backend can dynamically register *Microfrontends* and react to changes.
