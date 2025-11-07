@@ -3,7 +3,7 @@
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 [![GitHub CI](https://github.com/open-microfrontends/open-microfrontends/actions/workflows/validation.yml/badge.svg)](https://github.com/open-microfrontends/open-microfrontends/actions/workflows/validation.yml)
 
-This project aims to provide a formal specification for *Microfrontends* provided by a server.
+This project aims to provide a formal specification to describe *Microfrontends* exposed by a server.
 Think of it as [OpenAPI](https://www.openapis.org) for *Microfrontends*.
 
 The specification includes:
