@@ -13,16 +13,12 @@
   "exports": {
     "./open-microfrontends.json": "./dist/open-microfrontends.json"
   },
-  "files": [
-    "dist",
-    "examples"
-  ],
+  "files": ["dist", "examples"],
   "scripts": {
     "test": "jest",
     "validate:types": "tsc --noEmit",
-    "validate:format": "prettier --check json test",
-    "validate:lint": "eslint",
-    "validate": "npm run validate:types && npm run validate:format && npm run validate:lint",
+    "validate:lint_format": "biome check",
+    "validate": "npm run validate:types && npm run validate:lint_format",
     "fix:format": "prettier --write json examples test",
     "fix:lint": "eslint --fix",
     "fix": "npm run fix:format && npm run fix:lint",

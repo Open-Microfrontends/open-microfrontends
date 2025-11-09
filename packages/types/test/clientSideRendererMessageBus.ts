@@ -19,13 +19,10 @@ type MessagesSubscribe = {
   };
 };
 
-const renderer: OpenMicrofrontendsRenderer<
-  Config,
-  undefined,
-  undefined,
-  MessagesPublish,
-  MessagesSubscribe
-> = async (hostEl, context) => {
+const renderer: OpenMicrofrontendsRenderer<Config, undefined, undefined, MessagesPublish, MessagesSubscribe> = async (
+  hostEl,
+  context
+) => {
   const name = context.config.name;
 
   context.messageBus.publish('ping', {
